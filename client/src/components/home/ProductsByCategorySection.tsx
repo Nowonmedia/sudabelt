@@ -10,6 +10,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react'
 import { HeaderTextReveal, SectionReveal } from '../common/Reveal'
+import TypewriterText from '../common/TypewriterText'
 
 interface PortfolioCategoryCard {
   id: string
@@ -182,7 +183,11 @@ const ProductsByCategorySection: React.FC = () => {
             <div className="w-5.5 h-0.75 bg-sudabelt-red rounded-mark mb-3" />
             <span className="text-eyebrow text-sudabelt-green">PRODUCTS BY CATEGORY</span>
             <h2 className="text-section-heading text-sudabelt-navy mt-2.5 max-w-155">
-              Comprehensive Clinical &amp; Diagnostic Portfolio.
+              <TypewriterText
+                text="Comprehensive Clinical & Diagnostic Portfolio."
+                speedMs={24}
+                cursorClassName="text-sudabelt-green"
+              />
             </h2>
           </HeaderTextReveal>
 

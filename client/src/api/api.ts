@@ -528,8 +528,8 @@ export const api = {
     }),
 
   // Uploads
-  adminUploadMedia: (payload: { fileName: string; fileData: string; mimeType?: string }) =>
-    request<{ success: boolean; url: string; fileName: string; sizeBytes: number }>('/admin/upload', {
+  adminUploadMedia: (payload: { fileName: string; fileData: string; mimeType?: string; folder?: string }) =>
+    request<{ success: boolean; url: string; fileName: string; sizeBytes?: number; secureUrl?: string; publicId?: string; provider?: string }>('/admin/upload', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),

@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Play, Pause, Volume2, VolumeX, Maximize2, X } from 'lucide-react'
 import { HeaderTextReveal, SectionReveal } from '../common/Reveal'
+import TypewriterText from '../common/TypewriterText'
 
 const MILANOTE_HERO_VIDEO_URL =
   'https://media.milanote.com/p/files/1Wxi8l1yDc8cdZ/uUm/SUDABELT%20LANDMARK%20final%202.mp4'
@@ -95,8 +96,12 @@ const HeroSection: React.FC = () => {
               </div>
 
               <h1 className="text-[36px] sm:text-[44px] lg:text-[52px] leading-[1.16] lg:leading-15.5 font-extrabold tracking-[-0.03em] text-white mt-3.5 drop-shadow-xs">
-                Advancing Healthcare
-                <br className="hidden sm:inline" /> Excellence in Africa
+                <TypewriterText
+                  text="Advancing Healthcare Excellence in Africa"
+                  speedMs={32}
+                  startImmediately
+                  cursorClassName="text-sudabelt-blue"
+                />
               </h1>
             </HeaderTextReveal>
 

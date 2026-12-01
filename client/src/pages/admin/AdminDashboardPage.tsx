@@ -134,6 +134,11 @@ const AdminDashboardPage: React.FC = () => {
 
   const [showProductModal, setShowProductModal] = useState(false)
   const [editingProduct, setEditingProduct] = useState<ApiProduct | null>(null)
+  const [productGalleryList, setProductGalleryList] = useState<string[]>([])
+  const [productFeaturesList, setProductFeaturesList] = useState<string[]>([])
+  const [productCommonUsesList, setProductCommonUsesList] = useState<string[]>([])
+  const [productOtherInfoList, setProductOtherInfoList] = useState<string[]>([])
+  const [productFaqsList, setProductFaqsList] = useState<{ question: string; answer: string }[]>([])
 
   const [showArticleModal, setShowArticleModal] = useState(false)
   const [editingArticle, setEditingArticle] = useState<ApiArticle | null>(null)
@@ -285,6 +290,36 @@ const AdminDashboardPage: React.FC = () => {
     }
   }
 
+  const openAddProductModal = () => {
+    setEditingProduct(null)
+    setProductGalleryList([])
+    setProductFeaturesList([])
+    setProductCommonUsesList([])
+    setProductOtherInfoList([])
+    setProductFaqsList([])
+    setShowProductModal(true)
+  }
+
+  const openEditProductModal = (pr: ApiProduct) => {
+    setEditingProduct(pr)
+    const gallery = Array.from(
+      new Set(
+        [
+          ...(pr.galleryImages || []),
+          ...(pr.images?.contextualGallery || []),
+          pr.primaryImage,
+          pr.images?.primaryCutout,
+        ].filter((u): u is string => Boolean(u && u.trim()))
+      )
+    )
+    setProductGalleryList(gallery)
+    setProductFeaturesList(pr.productFeatures || [])
+    setProductCommonUsesList(pr.commonUses || [])
+    setProductOtherInfoList(pr.otherInformation || [])
+    setProductFaqsList(pr.faqs || [])
+    setShowProductModal(true)
+  }
+
   // ============================================================================
   // PRODUCT CRUD HANDLERS
   // ============================================================================
@@ -294,12 +329,8 @@ const AdminDashboardPage: React.FC = () => {
     const formData = new FormData(form)
 
     const isConsumable = formData.get('isConsumable') === 'on'
-    const primaryImg = String(formData.get('primaryImage') || '/images/services/service-1-tech.jpg').trim()
-    const rawGallery = String(formData.get('galleryImages') || '')
-      .split('\n')
-      .map((s) => s.trim())
-      .filter(Boolean)
-    const galleryImages = rawGallery.length > 0 ? rawGallery : [primaryImg]
+    const primaryImg = productGalleryList[0] || String(formData.get('primaryImage') || '/images/services/service-1-tech.jpg').trim()
+    const galleryImages = productGalleryList.length > 0 ? productGalleryList : [primaryImg]
     const compatibleSlugs = String(formData.get('compatibleProductSlugs') || '')
       .split(',')
       .map((s) => s.trim())
@@ -308,11 +339,17 @@ const AdminDashboardPage: React.FC = () => {
 
     const payload: Partial<ApiProduct> = {
       name: String(formData.get('name')),
-      modelNumber: String(formData.get('modelNumber')),
-      brand: String(formData.get('brand')),
+      modelNumber: String(formData.get('modelNumber') || ''),
+      brand: String(formData.get('brand') || ''),
       category: String(formData.get('category')),
-      shortDescription: String(formData.get('shortDescription')),
-      fullOverview: String(formData.get('fullOverview')),
+      shortDescription: String(formData.get('shortDescription') || ''),
+      fullOverview: String(formData.get('fullOverview') || ''),
+      usps: String(formData.get('usps') || ''),
+      videoUrl: String(formData.get('videoUrl') || '').trim(),
+      productFeatures: productFeaturesList.filter((f) => f.trim()),
+      commonUses: productCommonUsesList.filter((u) => u.trim()),
+      otherInformation: productOtherInfoList.filter((o) => o.trim()),
+      faqs: productFaqsList.filter((faq) => faq.question.trim() && faq.answer.trim()),
       isConsumable,
       productType: isConsumable ? 'Consumable' : 'Technology',
       primaryImage: primaryImg,
@@ -517,6 +554,44 @@ const AdminDashboardPage: React.FC = () => {
       }
     }
     reader.readAsDataURL(file)
+  }
+
+  const handleUploadProductGalleryFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || [])
+    if (files.length === 0) return
+
+    setUploadingField('product-gallery-multi')
+    const uploadedUrls: string[] = []
+
+    for (const file of files) {
+      try {
+        const fileData = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader()
+          reader.onload = () => resolve(reader.result as string)
+          reader.onerror = reject
+          reader.readAsDataURL(file)
+        })
+
+        const res = await api.adminUploadMedia({
+          fileName: file.name,
+          fileData,
+          mimeType: file.type,
+          folder: 'sudabelt/products',
+        })
+        if (res?.url) {
+          uploadedUrls.push(res.url)
+        }
+      } catch (err: unknown) {
+        toast.error(`Failed to upload ${file.name}: ${err instanceof Error ? err.message : 'Upload error'}`)
+      }
+    }
+
+    if (uploadedUrls.length > 0) {
+      setProductGalleryList((prev) => [...prev, ...uploadedUrls])
+      toast.success(`Successfully uploaded ${uploadedUrls.length} image(s) to Cloudinary.`)
+    }
+    setUploadingField(null)
+    e.target.value = ''
   }
 
   // ============================================================================
@@ -1213,10 +1288,7 @@ const AdminDashboardPage: React.FC = () => {
                   </p>
                 </div>
                 <button
-                  onClick={() => {
-                    setEditingProduct(null)
-                    setShowProductModal(true)
-                  }}
+                  onClick={openAddProductModal}
                   className="inline-flex items-center gap-2 px-4 py-2.5 bg-sudabelt-green hover:bg-sudabelt-green-dark text-white rounded-xl text-xs font-bold shadow-xs transition-colors shrink-0"
                 >
                   <Plus className="w-4 h-4" /> Add New Product
@@ -1265,10 +1337,7 @@ const AdminDashboardPage: React.FC = () => {
                         <td className="py-3.5 px-4 text-right">
                           <div className="flex items-center justify-end gap-2">
                             <button
-                              onClick={() => {
-                                setEditingProduct(pr)
-                                setShowProductModal(true)
-                              }}
+                              onClick={() => openEditProductModal(pr)}
                               className="p-1.5 text-sudabelt-navy hover:bg-slate-100 rounded-lg transition-colors"
                             >
                               <Edit2 className="w-3.5 h-3.5" />
@@ -2273,45 +2342,50 @@ const AdminDashboardPage: React.FC = () => {
       {/* ===================================================================== */}
       {showProductModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6">
             <div className="flex items-center justify-between pb-4 border-b border-sudabelt-border mb-4">
-              <h3 className="text-base font-bold text-sudabelt-navy">
-                {editingProduct ? 'Edit Product' : 'Add New Clinical Product'}
-              </h3>
+              <div>
+                <h3 className="text-base font-bold text-sudabelt-navy">
+                  {editingProduct ? 'Edit Product' : 'Add New Clinical Product'}
+                </h3>
+                <p className="text-[11px] text-sudabelt-muted mt-0.5">
+                  Upload high-res product photos to Cloudinary and manage specs, clinical features, FAQs, and consumables.
+                </p>
+              </div>
               <button onClick={() => setShowProductModal(false)} className="p-1 text-gray-400 hover:text-sudabelt-navy">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveProduct} className="space-y-4 text-xs">
-              <div>
-                <label className="block font-bold text-sudabelt-navy mb-1">Product Name</label>
-                <input
-                  name="name"
-                  defaultValue={editingProduct?.name}
-                  required
-                  placeholder="e.g. Baxter Artis Physio Hemodialysis System"
-                  className="w-full p-2.5 rounded-xl border border-sudabelt-border"
-                />
-              </div>
+            <form onSubmit={handleSaveProduct} className="space-y-5 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="sm:col-span-2">
+                  <label className="block font-bold text-sudabelt-navy mb-1">Product Name *</label>
+                  <input
+                    name="name"
+                    defaultValue={editingProduct?.name}
+                    required
+                    placeholder="e.g. Baxter Artis Physio Hemodialysis System"
+                    className="w-full p-2.5 rounded-xl border border-sudabelt-border"
+                  />
+                </div>
 
-              <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-sudabelt-navy mb-1">Brand</label>
+                  <label className="block font-bold text-sudabelt-navy mb-1">Brand *</label>
                   <input
                     name="brand"
                     defaultValue={editingProduct?.brand || 'Baxter'}
                     required
-                    placeholder="e.g. Baxter, GE HealthCare"
+                    placeholder="e.g. Baxter, GE HealthCare, Terumo BCT"
                     className="w-full p-2.5 rounded-xl border border-sudabelt-border"
                   />
                 </div>
+
                 <div>
                   <label className="block font-bold text-sudabelt-navy mb-1">Model Number</label>
                   <input
                     name="modelNumber"
                     defaultValue={editingProduct?.modelNumber}
-                    required
                     placeholder="e.g. ARTIS-PHYSIO"
                     className="w-full p-2.5 rounded-xl border border-sudabelt-border"
                   />
@@ -2319,11 +2393,11 @@ const AdminDashboardPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-bold text-sudabelt-navy mb-1">Category</label>
+                <label className="block font-bold text-sudabelt-navy mb-1">Category *</label>
                 <select
                   name="category"
                   defaultValue={editingProduct?.category || 'renal-and-critical-care'}
-                  className="w-full p-2.5 rounded-xl border border-sudabelt-border"
+                  className="w-full p-2.5 rounded-xl border border-sudabelt-border bg-white"
                 >
                   <option value="imaging-and-life-care">Imaging &amp; Life Care (GE Healthcare)</option>
                   <option value="renal-and-critical-care">Renal &amp; Critical Care (Baxter, SWS Medical)</option>
@@ -2334,87 +2408,346 @@ const AdminDashboardPage: React.FC = () => {
                 </select>
               </div>
 
-              <div>
-                <label className="block font-bold text-sudabelt-navy mb-1">Short Description</label>
-                <textarea
-                  name="shortDescription"
-                  rows={2}
-                  defaultValue={editingProduct?.shortDescription}
-                  required
-                  placeholder="Summary for catalog cards"
-                  className="w-full p-2.5 rounded-xl border border-sudabelt-border"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-sudabelt-navy mb-1">Short Description *</label>
+                  <textarea
+                    name="shortDescription"
+                    rows={2}
+                    defaultValue={editingProduct?.shortDescription}
+                    required
+                    placeholder="Brief summary for catalog cards"
+                    className="w-full p-2.5 rounded-xl border border-sudabelt-border"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-bold text-sudabelt-navy mb-1">Key Selling Point (USPs)</label>
+                  <textarea
+                    name="usps"
+                    rows={2}
+                    defaultValue={editingProduct?.usps}
+                    placeholder="Unique Clinical / Engineering Selling Point"
+                    className="w-full p-2.5 rounded-xl border border-sudabelt-border"
+                  />
+                </div>
               </div>
 
               <div>
                 <label className="block font-bold text-sudabelt-navy mb-1">Full Overview</label>
                 <textarea
                   name="fullOverview"
-                  rows={4}
+                  rows={3}
                   defaultValue={editingProduct?.fullOverview}
-                  required
-                  placeholder="Detailed clinical capabilities and applications"
+                  placeholder="Detailed clinical capabilities, features, and applications"
                   className="w-full p-2.5 rounded-xl border border-sudabelt-border"
                 />
               </div>
 
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="font-bold text-sudabelt-navy">Primary Product Image (URL or Upload)</label>
-                  <label className="text-[11px] font-bold text-sudabelt-blue hover:underline cursor-pointer flex items-center gap-1">
-                    <Upload className="w-3 h-3" />
-                    {uploadingField === 'product-img' ? 'Uploading...' : 'Upload Image File'}
+              {/* PRODUCT IMAGES: UPLOAD DIRECTLY TO CLOUDINARY WITH MULTI-IMAGE PREVIEW */}
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="font-bold text-sudabelt-navy block">
+                      Product Images Gallery ({productGalleryList.length})
+                    </span>
+                    <span className="text-[11px] text-slate-500">
+                      The first image is automatically used as the primary cutout picture.
+                    </span>
+                  </div>
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sudabelt-blue text-white rounded-lg font-bold text-xs hover:bg-sudabelt-blue/90 cursor-pointer transition-colors shadow-xs">
+                    <Upload className="w-3.5 h-3.5" />
+                    {uploadingField === 'product-gallery-multi' ? 'Uploading to Cloudinary...' : 'Upload Photos'}
                     <input
                       type="file"
                       accept="image/*"
+                      multiple
                       className="hidden"
-                      onChange={(e) => handleUploadMediaFile(e, 'product-img-input', 'product-img')}
+                      onChange={handleUploadProductGalleryFiles}
                     />
                   </label>
                 </div>
-                <input
-                  id="product-img-input"
-                  name="primaryImage"
-                  defaultValue={editingProduct?.primaryImage || editingProduct?.images?.primaryCutout || '/images/services/service-1-tech.jpg'}
-                  placeholder="URL to primary image or upload above"
-                  className="w-full p-2.5 rounded-xl border border-sudabelt-border"
-                />
+
+                {/* Thumbnails list with delete & drag/order */}
+                {productGalleryList.length > 0 ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                    {productGalleryList.map((imgUrl, idx) => (
+                      <div
+                        key={idx}
+                        className="group relative rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xs overflow-hidden flex flex-col justify-between"
+                      >
+                        <div className="relative aspect-square w-full rounded-lg bg-slate-100 overflow-hidden flex items-center justify-center">
+                          <img
+                            src={imgUrl}
+                            alt={`Product preview ${idx + 1}`}
+                            className="w-full h-full object-contain"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setProductGalleryList((prev) => prev.filter((_, i) => i !== idx))
+                            }}
+                            className="absolute top-1 right-1 p-1 rounded-md bg-red-600 text-white opacity-0 group-hover:opacity-100 transition-opacity shadow-xs hover:bg-red-700"
+                            title="Remove this photo"
+                          >
+                            <Trash2 className="w-3 h-3" />
+                          </button>
+                        </div>
+                        <div className="flex items-center justify-between mt-1 px-1 text-[10px]">
+                          <span className={`font-bold ${idx === 0 ? 'text-sudabelt-green' : 'text-slate-500'}`}>
+                            {idx === 0 ? 'Primary' : `#${idx + 1}`}
+                          </span>
+                          {idx > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setProductGalleryList((prev) => {
+                                  const copy = [...prev]
+                                  const [moved] = copy.splice(idx, 1)
+                                  copy.unshift(moved)
+                                  return copy
+                                })
+                              }}
+                              className="text-sudabelt-blue hover:underline cursor-pointer"
+                            >
+                              Make Primary
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-4 border border-dashed border-slate-300 rounded-xl text-center text-slate-400 bg-white">
+                    No images uploaded yet. Click "Upload Photos" above or paste direct URLs below.
+                  </div>
+                )}
+
+                {/* Optional manual URL paste/fallback */}
+                <div className="pt-2">
+                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                    Or paste image URLs directly (one URL per line):
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={productGalleryList.join('\n')}
+                    onChange={(e) => {
+                      const lines = e.target.value
+                        .split('\n')
+                        .map((s) => s.trim())
+                        .filter(Boolean)
+                      setProductGalleryList(lines)
+                    }}
+                    placeholder="https://app.milanote.com/media/.../photo.png"
+                    className="w-full p-2 rounded-lg border border-slate-300 bg-white font-mono text-[11px]"
+                  />
+                </div>
               </div>
 
-              <div>
-                <label className="block font-bold text-sudabelt-navy mb-1">
-                  All Product Gallery Image URLs (One URL per line for multi-image carousel)
-                </label>
-                <textarea
-                  name="galleryImages"
-                  rows={3}
-                  defaultValue={
-                    (editingProduct?.galleryImages || editingProduct?.images?.contextualGallery || [])
-                      .join('\n')
-                  }
-                  placeholder="https://res.cloudinary.com/.../image1.png&#10;https://res.cloudinary.com/.../image2.png"
-                  className="w-full p-2.5 rounded-xl border border-sudabelt-border font-mono text-[11px]"
-                />
+              {/* DYNAMIC MULTI-ENTRY SECTIONS */}
+              {/* 1. Product Features */}
+              <div className="p-3.5 rounded-xl border border-sudabelt-border bg-white space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-sudabelt-navy">
+                    Clinical Product Features ({productFeaturesList.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setProductFeaturesList((prev) => [...prev, ''])}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-sudabelt-blue hover:underline cursor-pointer"
+                  >
+                    <Plus className="w-3 h-3" /> Add Feature
+                  </button>
+                </div>
+                {productFeaturesList.map((feat, idx) => (
+                  <div key={idx} className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={feat}
+                      onChange={(e) => {
+                        const val = e.target.value
+                        setProductFeaturesList((prev) => prev.map((f, i) => (i === idx ? val : f)))
+                      }}
+                      placeholder={`Feature #${idx + 1}`}
+                      className="flex-1 p-2 rounded-lg border border-sudabelt-border text-xs"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setProductFeaturesList((prev) => prev.filter((_, i) => i !== idx))}
+                      className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg"
+                      title="Remove"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
               </div>
 
-              <div>
-                <label className="block font-bold text-sudabelt-navy mb-1">
-                  Compatible Consumable / Product Slugs (Comma-separated)
-                </label>
-                <input
-                  name="compatibleProductSlugs"
-                  defaultValue={(editingProduct?.compatibleProductSlugs || []).join(', ')}
-                  placeholder="e.g. high-flux-dialyzers, blood-tubing-lines, av-fistula-needles"
-                  className="w-full p-2.5 rounded-xl border border-sudabelt-border font-mono text-[11px]"
-                />
+              {/* 2. Common Clinical Uses */}
+              <div className="p-3.5 rounded-xl border border-sudabelt-border bg-white space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-sudabelt-navy">
+                    Common Uses / Indications ({productCommonUsesList.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setProductCommonUsesList((prev) => [...prev, ''])}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-sudabelt-blue hover:underline cursor-pointer"
+                  >
+                    <Plus className="w-3 h-3" /> Add Clinical Use
+                  </button>
+                </div>
+                {productCommonUsesList.map((use, idx) => (
+                  <div key={idx} className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={use}
+                      onChange={(e) => {
+                        const val = e.target.value
+                        setProductCommonUsesList((prev) => prev.map((u, i) => (i === idx ? val : u)))
+                      }}
+                      placeholder={`Clinical use #${idx + 1}`}
+                      className="flex-1 p-2 rounded-lg border border-sudabelt-border text-xs"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setProductCommonUsesList((prev) => prev.filter((_, i) => i !== idx))}
+                      className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg"
+                      title="Remove"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
               </div>
 
+              {/* 3. Other Information */}
+              <div className="p-3.5 rounded-xl border border-sudabelt-border bg-white space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-sudabelt-navy">
+                    Other Information / Specifications ({productOtherInfoList.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setProductOtherInfoList((prev) => [...prev, ''])}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-sudabelt-blue hover:underline cursor-pointer"
+                  >
+                    <Plus className="w-3 h-3" /> Add Bullet Point
+                  </button>
+                </div>
+                {productOtherInfoList.map((info, idx) => (
+                  <div key={idx} className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={info}
+                      onChange={(e) => {
+                        const val = e.target.value
+                        setProductOtherInfoList((prev) => prev.map((item, i) => (i === idx ? val : item)))
+                      }}
+                      placeholder={`Specification note #${idx + 1}`}
+                      className="flex-1 p-2 rounded-lg border border-sudabelt-border text-xs"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setProductOtherInfoList((prev) => prev.filter((_, i) => i !== idx))}
+                      className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg"
+                      title="Remove"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              {/* 4. Frequently Asked Questions (FAQs) */}
+              <div className="p-3.5 rounded-xl border border-sudabelt-border bg-white space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-sudabelt-navy">
+                    Product FAQs ({productFaqsList.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setProductFaqsList((prev) => [...prev, { question: '', answer: '' }])}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-sudabelt-blue hover:underline cursor-pointer"
+                  >
+                    <Plus className="w-3 h-3" /> Add FAQ Item
+                  </button>
+                </div>
+                {productFaqsList.map((faq, idx) => (
+                  <div key={idx} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold text-slate-500 uppercase">FAQ #{idx + 1}</span>
+                      <button
+                        type="button"
+                        onClick={() => setProductFaqsList((prev) => prev.filter((_, i) => i !== idx))}
+                        className="p-1 text-red-500 hover:bg-red-100 rounded"
+                        title="Remove FAQ"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={faq.question}
+                      onChange={(e) => {
+                        const val = e.target.value
+                        setProductFaqsList((prev) =>
+                          prev.map((item, i) => (i === idx ? { ...item, question: val } : item))
+                        )
+                      }}
+                      placeholder="Question (e.g. Is training included with deployment?)"
+                      className="w-full p-2 rounded-lg border border-slate-300 bg-white text-xs"
+                    />
+                    <textarea
+                      rows={2}
+                      value={faq.answer}
+                      onChange={(e) => {
+                        const val = e.target.value
+                        setProductFaqsList((prev) =>
+                          prev.map((item, i) => (i === idx ? { ...item, answer: val } : item))
+                        )
+                      }}
+                      placeholder="Answer provided to hospital clients"
+                      className="w-full p-2 rounded-lg border border-slate-300 bg-white text-xs"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Compatible Consumables Slugs & Video URL */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-sudabelt-navy mb-1">
+                    Compatible Consumables (Slugs, comma-separated)
+                  </label>
+                  <input
+                    name="compatibleProductSlugs"
+                    defaultValue={(editingProduct?.compatibleProductSlugs || []).join(', ')}
+                    placeholder="e.g. high-flux-dialyzers, blood-lines"
+                    className="w-full p-2.5 rounded-xl border border-sudabelt-border font-mono text-[11px]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-bold text-sudabelt-navy mb-1">
+                    Product Video URL (YouTube / MP4)
+                  </label>
+                  <input
+                    name="videoUrl"
+                    defaultValue={editingProduct?.videoUrl || ''}
+                    placeholder="https://www.youtube.com/watch?v=... (Leave blank if none)"
+                    className="w-full p-2.5 rounded-xl border border-sudabelt-border font-mono text-[11px]"
+                  />
+                </div>
+              </div>
+
+              {/* Technical Brochure PDF */}
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <label className="font-bold text-sudabelt-navy">Technical Brochure PDF (Optional)</label>
                   <label className="text-[11px] font-bold text-sudabelt-blue hover:underline cursor-pointer flex items-center gap-1">
                     <Upload className="w-3 h-3" />
-                    {uploadingField === 'product-brochure' ? 'Uploading...' : 'Upload PDF'}
+                    {uploadingField === 'product-brochure' ? 'Uploading PDF...' : 'Upload PDF'}
                     <input
                       type="file"
                       accept="application/pdf"
@@ -2428,7 +2761,7 @@ const AdminDashboardPage: React.FC = () => {
                   name="brochureUrl"
                   defaultValue={editingProduct?.brochureUrl || editingProduct?.datasheetUrl || ''}
                   placeholder="URL to technical brochure PDF or upload above"
-                  className="w-full p-2.5 rounded-xl border border-sudabelt-border"
+                  className="w-full p-2.5 rounded-xl border border-sudabelt-border font-mono text-[11px]"
                 />
               </div>
 

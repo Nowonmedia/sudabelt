@@ -168,22 +168,21 @@
       "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005828/sudabelt/products/imaging-and-life-care/ge-logiq-e10-ultrasound-system_1.jpg",
       "galleryImages": [
         "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005828/sudabelt/products/imaging-and-life-care/ge-logiq-e10-ultrasound-system_1.jpg",
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005829/sudabelt/products/imaging-and-life-care/ge-logiq-e10-ultrasound-system_2.jpg",
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005830/sudabelt/products/imaging-and-life-care/ge-logiq-e10-ultrasound-system_3.png"
+        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005829/sudabelt/products/imaging-and-life-care/ge-logiq-e10-ultrasound-system_2.jpg"
       ],
       "published": true,
       "images": {
         "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005828/sudabelt/products/imaging-and-life-care/ge-logiq-e10-ultrasound-system_1.jpg",
         "contextualGallery": [
           "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005828/sudabelt/products/imaging-and-life-care/ge-logiq-e10-ultrasound-system_1.jpg",
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005829/sudabelt/products/imaging-and-life-care/ge-logiq-e10-ultrasound-system_2.jpg",
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005830/sudabelt/products/imaging-and-life-care/ge-logiq-e10-ultrasound-system_3.png"
+          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005829/sudabelt/products/imaging-and-life-care/ge-logiq-e10-ultrasound-system_2.jpg"
         ],
         "altText": "LOGIQ™ E10 Ultrasound System"
       },
       "_id": "6afdbd6d5cea26fc8dc562e9",
       "isDeleted": false,
-      "brochureUrl": "https://media.milanote.com/p/files/1WYw4614fvoT5S/kxS/GI-presentation-logiq-e10s-r5-whats-new-giu-jan-2026-JB36682XX-JB00740BH.pptx"
+      "brochureUrl": "https://media.milanote.com/p/files/1WYw4614fvoT5S/kxS/GI-presentation-logiq-e10s-r5-whats-new-giu-jan-2026-JB36682XX-JB00740BH.pptx",
+      "videoUrl": ""
     },
     {
       "name": "Vivid™ E95 Cardiovascular Ultrasound",
@@ -254,25 +253,24 @@
         }
       ],
       "datasheetUrl": "https://media.milanote.com/p/files/1WYyBG1oRhl26M/Xvs/ULS-EAGM-Showpad-CVS-Vivid-E95-Interventional-Brochure-JB00125BH.pdf",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005831/sudabelt/products/imaging-and-life-care/ge-vivid-e95_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOkPo1amu2GaW/VOE/GE_Vivid%20E95_1st%20photo.png",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005831/sudabelt/products/imaging-and-life-care/ge-vivid-e95_1.png",
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005832/sudabelt/products/imaging-and-life-care/ge-vivid-e95_2.png",
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005833/sudabelt/products/imaging-and-life-care/ge-vivid-e95_3.png"
+        "https://app.milanote.com/media/p/images/1WOkPo1amu2GaW/VOE/GE_Vivid%20E95_1st%20photo.png",
+        "https://app.milanote.com/media/p/images/1WOkPo1amu2GaX/k6o/GE_Vivid%20E95_2nd%20photo.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005831/sudabelt/products/imaging-and-life-care/ge-vivid-e95_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOkPo1amu2GaW/VOE/GE_Vivid%20E95_1st%20photo.png",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005831/sudabelt/products/imaging-and-life-care/ge-vivid-e95_1.png",
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005832/sudabelt/products/imaging-and-life-care/ge-vivid-e95_2.png",
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005833/sudabelt/products/imaging-and-life-care/ge-vivid-e95_3.png"
+          "https://app.milanote.com/media/p/images/1WOkPo1amu2GaW/VOE/GE_Vivid%20E95_1st%20photo.png",
+          "https://app.milanote.com/media/p/images/1WOkPo1amu2GaX/k6o/GE_Vivid%20E95_2nd%20photo.png"
         ],
         "altText": "Vivid™ E95 Cardiovascular Ultrasound"
       },
       "_id": "6afdbd6d5cea26fc8dc562eb",
       "isDeleted": false,
-      "brochureUrl": "https://media.milanote.com/p/files/1WYyBG1oRhl26M/Xvs/ULS-EAGM-Showpad-CVS-Vivid-E95-Interventional-Brochure-JB00125BH.pdf"
+      "brochureUrl": "https://media.milanote.com/p/files/1WYyBG1oRhl26M/Xvs/ULS-EAGM-Showpad-CVS-Vivid-E95-Interventional-Brochure-JB00125BH.pdf",
+      "videoUrl": ""
     },
     {
       "name": "Venue Go™ Point-of-Care Ultrasound",
@@ -1272,15 +1270,17 @@
       "isConsumable": true,
       "shortDescription": "",
       "fullOverview": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005864/sudabelt/products/renal-and-critical-care/high-flux-dialyzers_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOpdr1amu2Gc0/lfs/Dialyzer_2nd.png",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005864/sudabelt/products/renal-and-critical-care/high-flux-dialyzers_1.png"
+        "https://app.milanote.com/media/p/images/1WOpdr1amu2Gc0/lfs/Dialyzer_2nd.png",
+        "https://app.milanote.com/media/p/images/1WOpdr1amu2Gc1/SgI/Dialyzer2.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005864/sudabelt/products/renal-and-critical-care/high-flux-dialyzers_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOpdr1amu2Gc0/lfs/Dialyzer_2nd.png",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005864/sudabelt/products/renal-and-critical-care/high-flux-dialyzers_1.png"
+          "https://app.milanote.com/media/p/images/1WOpdr1amu2Gc0/lfs/Dialyzer_2nd.png",
+          "https://app.milanote.com/media/p/images/1WOpdr1amu2Gc1/SgI/Dialyzer2.png"
         ],
         "altText": "Dialyzer"
       },
@@ -1435,17 +1435,19 @@
         }
       ],
       "datasheetUrl": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005879/sudabelt/products/blood-management-cell-technologies/terumo-trima-accel-automated-blood-collection-system_1.jpg",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOHiJ1OpcQW2O/dN6/Trima_Accel_1st%20pic.jpg",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005879/sudabelt/products/blood-management-cell-technologies/terumo-trima-accel-automated-blood-collection-system_1.jpg",
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005880/sudabelt/products/blood-management-cell-technologies/terumo-trima-accel-automated-blood-collection-system_2.png"
+        "https://app.milanote.com/media/p/images/1WOHiJ1OpcQW2O/dN6/Trima_Accel_1st%20pic.jpg",
+        "https://app.milanote.com/media/p/images/1WOHiJ1OpcQW2M/cNK/Trima%20Accel_2nd%20pic.png",
+        "https://app.milanote.com/media/p/images/1WOHiJ1OpcQW2N/Kjh/Trima%20Accel_3rd%20pic.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005879/sudabelt/products/blood-management-cell-technologies/terumo-trima-accel-automated-blood-collection-system_1.jpg",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOHiJ1OpcQW2O/dN6/Trima_Accel_1st%20pic.jpg",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005879/sudabelt/products/blood-management-cell-technologies/terumo-trima-accel-automated-blood-collection-system_1.jpg",
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005880/sudabelt/products/blood-management-cell-technologies/terumo-trima-accel-automated-blood-collection-system_2.png"
+          "https://app.milanote.com/media/p/images/1WOHiJ1OpcQW2O/dN6/Trima_Accel_1st%20pic.jpg",
+          "https://app.milanote.com/media/p/images/1WOHiJ1OpcQW2M/cNK/Trima%20Accel_2nd%20pic.png",
+          "https://app.milanote.com/media/p/images/1WOHiJ1OpcQW2N/Kjh/Trima%20Accel_3rd%20pic.png"
         ],
         "altText": "Trima Accel® Automated Blood Collection System"
       },
@@ -2429,15 +2431,17 @@
       "isConsumable": true,
       "shortDescription": "",
       "fullOverview": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005898/sudabelt/products/laboratory-and-diagnostics/abbott-afinion-test-cartridges_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOFAj1OpcQW1S/VZw/Rapid%20Diagnostic%20Test%20Kits%20.png",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005898/sudabelt/products/laboratory-and-diagnostics/abbott-afinion-test-cartridges_1.png"
+        "https://app.milanote.com/media/p/images/1WOFAj1OpcQW1S/VZw/Rapid%20Diagnostic%20Test%20Kits%20.png",
+        "https://app.milanote.com/media/p/images/1WOFAj1OpcQW1T/r0E/Rapid%20Diagnostic%20Test%20Kits_2nd%20.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005898/sudabelt/products/laboratory-and-diagnostics/abbott-afinion-test-cartridges_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOFAj1OpcQW1S/VZw/Rapid%20Diagnostic%20Test%20Kits%20.png",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005898/sudabelt/products/laboratory-and-diagnostics/abbott-afinion-test-cartridges_1.png"
+          "https://app.milanote.com/media/p/images/1WOFAj1OpcQW1S/VZw/Rapid%20Diagnostic%20Test%20Kits%20.png",
+          "https://app.milanote.com/media/p/images/1WOFAj1OpcQW1T/r0E/Rapid%20Diagnostic%20Test%20Kits_2nd%20.png"
         ],
         "altText": "Rapid Diagnostic Test Kits"
       },
@@ -2454,15 +2458,17 @@
       "isConsumable": true,
       "shortDescription": "",
       "fullOverview": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005900/sudabelt/products/laboratory-and-diagnostics/hematology-reagents_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOFAj1OpcQW1U/MoU/Reagents.jpeg",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005900/sudabelt/products/laboratory-and-diagnostics/hematology-reagents_1.png"
+        "https://app.milanote.com/media/p/images/1WOFAj1OpcQW1U/MoU/Reagents.jpeg",
+        "https://app.milanote.com/media/p/images/1WOFAk1OpcQW1V/rCD/Reagents_2.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005900/sudabelt/products/laboratory-and-diagnostics/hematology-reagents_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOFAj1OpcQW1U/MoU/Reagents.jpeg",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005900/sudabelt/products/laboratory-and-diagnostics/hematology-reagents_1.png"
+          "https://app.milanote.com/media/p/images/1WOFAj1OpcQW1U/MoU/Reagents.jpeg",
+          "https://app.milanote.com/media/p/images/1WOFAk1OpcQW1V/rCD/Reagents_2.png"
         ],
         "altText": "Reagents"
       },
@@ -2869,15 +2875,17 @@
       "isConsumable": true,
       "shortDescription": "",
       "fullOverview": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005911/sudabelt/products/respiratory-and-neonatal-care/optiflow-adult-nasal-cannula_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOGbT1OpcQW2k/34k/Nasal%20Cannula.png",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005911/sudabelt/products/respiratory-and-neonatal-care/optiflow-adult-nasal-cannula_1.png"
+        "https://app.milanote.com/media/p/images/1WOGbT1OpcQW2k/34k/Nasal%20Cannula.png",
+        "https://app.milanote.com/media/p/images/1WOGbT1OpcQW2l/3nM/Nasal%20Cannula_2nd.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005911/sudabelt/products/respiratory-and-neonatal-care/optiflow-adult-nasal-cannula_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOGbT1OpcQW2k/34k/Nasal%20Cannula.png",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005911/sudabelt/products/respiratory-and-neonatal-care/optiflow-adult-nasal-cannula_1.png"
+          "https://app.milanote.com/media/p/images/1WOGbT1OpcQW2k/34k/Nasal%20Cannula.png",
+          "https://app.milanote.com/media/p/images/1WOGbT1OpcQW2l/3nM/Nasal%20Cannula_2nd.png"
         ],
         "altText": "Nasal Cannula"
       },
@@ -3019,17 +3027,17 @@
         }
       ],
       "datasheetUrl": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005920/sudabelt/products/minimally-invasive-surgery/ezisurg-easyendo-linear-cutting-stapler_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOJ3D1OpcQW3y/ovH/easyEndo_1st%20pic.png",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005920/sudabelt/products/minimally-invasive-surgery/ezisurg-easyendo-linear-cutting-stapler_1.png",
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005921/sudabelt/products/minimally-invasive-surgery/ezisurg-easyendo-linear-cutting-stapler_2.png"
+        "https://app.milanote.com/media/p/images/1WOJ3D1OpcQW3y/ovH/easyEndo_1st%20pic.png",
+        "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3z/SEs/easyEndo_2nd%20pic.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005920/sudabelt/products/minimally-invasive-surgery/ezisurg-easyendo-linear-cutting-stapler_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOJ3D1OpcQW3y/ovH/easyEndo_1st%20pic.png",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005920/sudabelt/products/minimally-invasive-surgery/ezisurg-easyendo-linear-cutting-stapler_1.png",
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005921/sudabelt/products/minimally-invasive-surgery/ezisurg-easyendo-linear-cutting-stapler_2.png"
+          "https://app.milanote.com/media/p/images/1WOJ3D1OpcQW3y/ovH/easyEndo_1st%20pic.png",
+          "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3z/SEs/easyEndo_2nd%20pic.png"
         ],
         "altText": "easyEndo™ Universal Linear Cutting Stapler"
       },
@@ -3099,17 +3107,17 @@
         }
       ],
       "datasheetUrl": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005924/sudabelt/products/minimally-invasive-surgery/ezisurg-easyus-ultrasonic-surgical-system_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3A/Ic9/easyUS_1st%20pic.png",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005924/sudabelt/products/minimally-invasive-surgery/ezisurg-easyus-ultrasonic-surgical-system_1.png",
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005925/sudabelt/products/minimally-invasive-surgery/ezisurg-easyus-ultrasonic-surgical-system_2.png"
+        "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3A/Ic9/easyUS_1st%20pic.png",
+        "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3B/nW2/easyUS_2nd%20pic.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005924/sudabelt/products/minimally-invasive-surgery/ezisurg-easyus-ultrasonic-surgical-system_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3A/Ic9/easyUS_1st%20pic.png",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005924/sudabelt/products/minimally-invasive-surgery/ezisurg-easyus-ultrasonic-surgical-system_1.png",
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005925/sudabelt/products/minimally-invasive-surgery/ezisurg-easyus-ultrasonic-surgical-system_2.png"
+          "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3A/Ic9/easyUS_1st%20pic.png",
+          "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3B/nW2/easyUS_2nd%20pic.png"
         ],
         "altText": "easyUS™ Ultrasonic Surgical System"
       },
@@ -3174,17 +3182,19 @@
         }
       ],
       "datasheetUrl": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005918/sudabelt/products/minimally-invasive-surgery/ezisurg-cam-drive-laparoscopic-system_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3D/1mP/Single%20Use%20Digital%20Flexible%20Ureteroscope_1st.png",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005918/sudabelt/products/minimally-invasive-surgery/ezisurg-cam-drive-laparoscopic-system_1.png",
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005919/sudabelt/products/minimally-invasive-surgery/ezisurg-cam-drive-laparoscopic-system_2.png"
+        "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3D/1mP/Single%20Use%20Digital%20Flexible%20Ureteroscope_1st.png",
+        "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3E/8GZ/Single%20Use%20Digital%20Flexible%20Ureteroscope_2nd.png",
+        "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3F/Eij/Single%20Use%20Digital%20Flexible%20Ureteroscope_3rd.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005918/sudabelt/products/minimally-invasive-surgery/ezisurg-cam-drive-laparoscopic-system_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3D/1mP/Single%20Use%20Digital%20Flexible%20Ureteroscope_1st.png",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005918/sudabelt/products/minimally-invasive-surgery/ezisurg-cam-drive-laparoscopic-system_1.png",
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005919/sudabelt/products/minimally-invasive-surgery/ezisurg-cam-drive-laparoscopic-system_2.png"
+          "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3D/1mP/Single%20Use%20Digital%20Flexible%20Ureteroscope_1st.png",
+          "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3E/8GZ/Single%20Use%20Digital%20Flexible%20Ureteroscope_2nd.png",
+          "https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3F/Eij/Single%20Use%20Digital%20Flexible%20Ureteroscope_3rd.png"
         ],
         "altText": "enScope™ Single-Use Digital Flexible Ureteroscope"
       },
@@ -3192,155 +3202,7 @@
       "isDeleted": false
     },
     {
-      "name": "enScope™ Cysto-Nephroscope & Portable Video Processor",
-      "slug": "ezisurg-portable-video-processor-esp30",
-      "brand": "Ezisurg Medical",
-      "category": "minimally-invasive-surgery",
-      "categoryLabel": "Minimally Invasive Surgery",
-      "productType": "Technology",
-      "isConsumable": false,
-      "shortDescription": "Single-use digital flexible cysto-nephroscope paired with a portable 10.1-inch video processor supporting dual endoscope connectivity.",
-      "fullOverview": "Single-use digital flexible cysto-nephroscope paired with a portable 10.1-inch video processor supporting dual endoscope connectivity.",
-      "productFeatures": [
-        "enScope™ Cysto-Nephroscope models: CY-CL15R, CY-PL15R",
-        "360° visibility - observation without blind spots for seamless intraoperative visualization",
-        "Vertical/horizontal holding options - provides flexibility to match individual usage habits/preferences",
-        "Photo and video capture - one-click photo and video storage, saved and exported via USB port",
-        "Dual endoscope connectivity - can connect two endoscopes (ureteroscope and cystoscope) at the same time, with one-click switching between input signal paths",
-        "Adjustable LED brightness - 5 levels of lighting brightness adjustment",
-        "Two video processor configurations available: Portable (ESP30: AC 100V-240V, 50/60Hz input; 1280x800P video output resolution; 10.1\" display; 1 HDMI output port; 5-year service life) and Desktop (ESP20: AC 100V-240V, 50/60Hz input; 1280x720P video output resolution; 1 HDMI output port and 1 DVI output port; 5-year service life)"
-      ],
-      "commonUses": [
-        "Cystoscopy and nephroscopy procedures requiring flexible, single-use endoscopic visualization",
-        "Urology procedures where intraoperative prediction/observation without blind spots is needed",
-        "Settings requiring flexible device orientation (vertical/horizontal) to suit different surgeon preferences or procedure setups"
-      ],
-      "usps": "The enScope Cysto-Nephroscope pairs a single-use, blind-spot-free 360° visualization scope with a genuinely flexible video processor ecosystem - offering both portable and desktop console options and the ability to run two endoscopes (ureteroscope and cystoscope) simultaneously with instant one-click switching. This flexibility, combined with vertical/horizontal holding options, lets surgical teams adapt the system to their specific workflow and OR setup rather than being locked into one configuration.",
-      "otherInformation": [
-        "Manufactured by Ezisurg Medical Co., Ltd., headquartered in Shanghai, China, with a U.S. subsidiary in Frisco, Texas",
-        "Part of Ezisurg's broader Endoscopy Platform product line, which also includes the enScope Single-Use Digital Flexible Ureteroscope (sharing the same video processor ecosystem)",
-        "The same Portable (ESP30) and Desktop (ESP20) video processors are shared/compatible across Ezisurg's single-use digital flexible endoscope products"
-      ],
-      "faqs": [
-        {
-          "question": "What models are available for the enScope Cysto-Nephroscope?",
-          "answer": "CY-CL15R and CY-PL15R."
-        },
-        {
-          "question": "Can the video processor connect to more than one scope at once?",
-          "answer": "Yes - it supports two endoscopes connected simultaneously (ureteroscope and cystoscope), with one-click switching between input signal paths."
-        },
-        {
-          "question": "What's the difference between the Portable and Desktop video processors?",
-          "answer": "The Portable version (ESP30) has a 10.1\" integrated display and 1280x800P resolution; the Desktop version (ESP20) has 1280x720P resolution and offers both HDMI and DVI output ports but no integrated display."
-        },
-        {
-          "question": "How are photos/videos saved during a procedure?",
-          "answer": "Via one-click capture, stored and exportable through a USB port."
-        },
-        {
-          "question": "Is device orientation flexible?",
-          "answer": "Yes - it supports both vertical and horizontal holding to match different surgeon preferences."
-        },
-        {
-          "question": "What is the service life of the video processors?",
-          "answer": "5 years for both the Portable and Desktop models."
-        }
-      ],
-      "datasheetUrl": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005922/sudabelt/products/minimally-invasive-surgery/ezisurg-easystapler-circular-and-open_1.png",
-      "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005922/sudabelt/products/minimally-invasive-surgery/ezisurg-easystapler-circular-and-open_1.png",
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005923/sudabelt/products/minimally-invasive-surgery/ezisurg-easystapler-circular-and-open_2.png"
-      ],
-      "published": true,
-      "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005922/sudabelt/products/minimally-invasive-surgery/ezisurg-easystapler-circular-and-open_1.png",
-        "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005922/sudabelt/products/minimally-invasive-surgery/ezisurg-easystapler-circular-and-open_1.png",
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005923/sudabelt/products/minimally-invasive-surgery/ezisurg-easystapler-circular-and-open_2.png"
-        ],
-        "altText": "enScope™ Cysto-Nephroscope & Portable Video Processor"
-      },
-      "_id": "6afdbd775cea26fc8dc5635d",
-      "isDeleted": false
-    },
-    {
-      "name": "Desktop Video Processor (ESP20)",
-      "slug": "ezisurg-desktop-video-processor-esp20",
-      "brand": "Ezisurg Medical",
-      "category": "minimally-invasive-surgery",
-      "categoryLabel": "Minimally Invasive Surgery",
-      "productType": "Technology",
-      "isConsumable": false,
-      "shortDescription": "Console-based video imaging processor for Ezisurg single-use digital flexible endoscopes with dual HDMI and DVI output ports.",
-      "fullOverview": "Console-based video imaging processor for Ezisurg single-use digital flexible endoscopes with dual HDMI and DVI output ports.",
-      "productFeatures": [
-        "Model: ESP20",
-        "Input voltage/frequency: AC 100V-240V, 50/60Hz",
-        "Video output resolution: 1280x720P",
-        "Video output ports: 1 HDMI output port and 1 DVI output port (dual output options for connecting to external monitors)",
-        "Service life: 5 years",
-        "One-click photo and video capture - images/video can be saved and exported via USB port",
-        "Dual endoscope connectivity - connects two endoscopes (ureteroscope and cystoscope) simultaneously, with one-click switching between input signal paths",
-        "Adjustable LED brightness - 5 levels of lighting brightness adjustment",
-        "Desktop (non-portable) console form factor, requiring an external display"
-      ],
-      "commonUses": [
-        "Serves as the video imaging console for Ezisurg's single-use digital flexible endoscopes, including the enScope™ Cysto-Nephroscope and enScope™ Ureteroscope",
-        "Fixed OR/procedure room setups where a dedicated external monitor is already available or preferred over an integrated display",
-        "Procedures requiring simultaneous connection and quick switching between two endoscope types (e.g., ureteroscope and cystoscope) during the same case"
-      ],
-      "usps": "The Desktop video processor (ESP20) offers labs and operating rooms a cost-effective, console-based alternative to the integrated-display Portable unit - providing the same core imaging capabilities (dual scope connectivity, one-click capture, adjustable LED brightness) while offering flexible output via both HDMI and DVI ports, making it easy to integrate into existing OR display infrastructure.",
-      "otherInformation": [
-        "Manufactured by Ezisurg Medical Co., Ltd., part of the Endoscopy Platform product line",
-        "Compatible with both the enScope™ Single-Use Digital Flexible Cysto-Nephroscope (models CY-CL15R, CY-PL15R) and the enScope™ Single-Use Digital Flexible Ureteroscope (models U75T1, U75T2, U93T1, U75T1R, U75T2R, U93T1R)",
-        "A Portable version (ESP30) is also available, featuring a built-in 10.1\" display and higher 1280x800P resolution, but with only a single HDMI output port (no DVI)"
-      ],
-      "faqs": [
-        {
-          "question": "What is the resolution of the Desktop video processor's output?",
-          "answer": "1280x720P."
-        },
-        {
-          "question": "How does the Desktop model differ from the Portable model?",
-          "answer": "The Desktop (ESP20) lacks an integrated display and offers both HDMI and DVI output ports at 1280x720P, while the Portable (ESP30) includes a built-in 10.1\" display at a higher 1280x800P resolution with only an HDMI output."
-        },
-        {
-          "question": "Can it be used with more than one type of endoscope?",
-          "answer": "Yes - it supports two endoscopes connected at the same time (ureteroscope and cystoscope), with one-click input switching."
-        },
-        {
-          "question": "What is the power input requirement?",
-          "answer": "AC 100V-240V at 50/60Hz, suitable for use across different regions."
-        },
-        {
-          "question": "How long is the expected service life?",
-          "answer": "5 years."
-        },
-        {
-          "question": "Can images and video be exported for records?",
-          "answer": "Yes - one-click photo/video capture is supported, with export via USB port."
-        }
-      ],
-      "datasheetUrl": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005918/sudabelt/products/minimally-invasive-surgery/ezisurg-cam-drive-laparoscopic-system_1.png",
-      "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005918/sudabelt/products/minimally-invasive-surgery/ezisurg-cam-drive-laparoscopic-system_1.png"
-      ],
-      "published": true,
-      "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005918/sudabelt/products/minimally-invasive-surgery/ezisurg-cam-drive-laparoscopic-system_1.png",
-        "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005918/sudabelt/products/minimally-invasive-surgery/ezisurg-cam-drive-laparoscopic-system_1.png"
-        ],
-        "altText": "Desktop Video Processor (ESP20)"
-      },
-      "_id": "6afdbd775cea26fc8dc5635f",
-      "isDeleted": false
-    },
-    {
-      "name": "Stapler Reload Cartridges",
+      "name": "Cartridges",
       "slug": "stapler-reload-cartridges",
       "brand": "",
       "category": "minimally-invasive-surgery",
@@ -3349,17 +3211,21 @@
       "isConsumable": true,
       "shortDescription": "",
       "fullOverview": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005927/sudabelt/products/minimally-invasive-surgery/easyendo-reload-cartridges_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOFVE1OpcQW28/feu/Cartridges_1st.png",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005927/sudabelt/products/minimally-invasive-surgery/easyendo-reload-cartridges_1.png"
+        "https://app.milanote.com/media/p/images/1WOFVE1OpcQW28/feu/Cartridges_1st.png",
+        "https://app.milanote.com/media/p/images/1WOFVE1OpcQW29/wGf/Cartridges_2nd.png",
+        "https://app.milanote.com/media/p/images/1WOFVE1OpcQW2a/oxp/Cartridges_3rd.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005927/sudabelt/products/minimally-invasive-surgery/easyendo-reload-cartridges_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOFVE1OpcQW28/feu/Cartridges_1st.png",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005927/sudabelt/products/minimally-invasive-surgery/easyendo-reload-cartridges_1.png"
+          "https://app.milanote.com/media/p/images/1WOFVE1OpcQW28/feu/Cartridges_1st.png",
+          "https://app.milanote.com/media/p/images/1WOFVE1OpcQW29/wGf/Cartridges_2nd.png",
+          "https://app.milanote.com/media/p/images/1WOFVE1OpcQW2a/oxp/Cartridges_3rd.png"
         ],
-        "altText": "Stapler Reload Cartridges"
+        "altText": "Cartridges"
       },
       "_id": "6afdbd775cea26fc8dc56361",
       "isDeleted": false
@@ -3374,15 +3240,15 @@
       "isConsumable": true,
       "shortDescription": "",
       "fullOverview": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005933/sudabelt/products/minimally-invasive-surgery/laparoscopic-polymer-ligation-clips_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOFVE1OpcQW2b/mmr/Disposable%20Ligation%20Clips.png",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005933/sudabelt/products/minimally-invasive-surgery/laparoscopic-polymer-ligation-clips_1.png"
+        "https://app.milanote.com/media/p/images/1WOFVE1OpcQW2b/mmr/Disposable%20Ligation%20Clips.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005933/sudabelt/products/minimally-invasive-surgery/laparoscopic-polymer-ligation-clips_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOFVE1OpcQW2b/mmr/Disposable%20Ligation%20Clips.png",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005933/sudabelt/products/minimally-invasive-surgery/laparoscopic-polymer-ligation-clips_1.png"
+          "https://app.milanote.com/media/p/images/1WOFVE1OpcQW2b/mmr/Disposable%20Ligation%20Clips.png"
         ],
         "altText": "Disposable Ligation Clips"
       },
@@ -3399,15 +3265,17 @@
       "isConsumable": true,
       "shortDescription": "",
       "fullOverview": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005930/sudabelt/products/minimally-invasive-surgery/optical-and-bladeless-trocar-kits_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2c/ciF/Disposable%20Trocars_1st%20pic.png",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005930/sudabelt/products/minimally-invasive-surgery/optical-and-bladeless-trocar-kits_1.png"
+        "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2c/ciF/Disposable%20Trocars_1st%20pic.png",
+        "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2d/ZpA/Disposable%20Trocars_2nd%20pic.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005930/sudabelt/products/minimally-invasive-surgery/optical-and-bladeless-trocar-kits_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2c/ciF/Disposable%20Trocars_1st%20pic.png",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005930/sudabelt/products/minimally-invasive-surgery/optical-and-bladeless-trocar-kits_1.png"
+          "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2c/ciF/Disposable%20Trocars_1st%20pic.png",
+          "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2d/ZpA/Disposable%20Trocars_2nd%20pic.png"
         ],
         "altText": "Disposable Trocars"
       },
@@ -3424,15 +3292,15 @@
       "isConsumable": true,
       "shortDescription": "",
       "fullOverview": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005938/sudabelt/products/minimally-invasive-surgery/endoscopic-monopolar-hooks-and-bipolar-forceps_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2e/xUP/Endoscopic%20Clip%20Appliers.png",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005938/sudabelt/products/minimally-invasive-surgery/endoscopic-monopolar-hooks-and-bipolar-forceps_1.png"
+        "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2e/xUP/Endoscopic%20Clip%20Appliers.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005938/sudabelt/products/minimally-invasive-surgery/endoscopic-monopolar-hooks-and-bipolar-forceps_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2e/xUP/Endoscopic%20Clip%20Appliers.png",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005938/sudabelt/products/minimally-invasive-surgery/endoscopic-monopolar-hooks-and-bipolar-forceps_1.png"
+          "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2e/xUP/Endoscopic%20Clip%20Appliers.png"
         ],
         "altText": "Endoscopic Clip Appliers"
       },
@@ -3449,15 +3317,19 @@
       "isConsumable": true,
       "shortDescription": "",
       "fullOverview": "",
-      "primaryImage": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005937/sudabelt/products/minimally-invasive-surgery/circular-stapler-cartridges-and-accessories_1.png",
+      "primaryImage": "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2f/VIS/Loading%20Units_1st.png",
       "galleryImages": [
-        "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005937/sudabelt/products/minimally-invasive-surgery/circular-stapler-cartridges-and-accessories_1.png"
+        "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2f/VIS/Loading%20Units_1st.png",
+        "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2g/7Wu/Loading%20Units_2nd.png",
+        "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2h/JRj/Loading%20Units_3rd.png"
       ],
       "published": true,
       "images": {
-        "primaryCutout": "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005937/sudabelt/products/minimally-invasive-surgery/circular-stapler-cartridges-and-accessories_1.png",
+        "primaryCutout": "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2f/VIS/Loading%20Units_1st.png",
         "contextualGallery": [
-          "https://res.cloudinary.com/ajgpbpap/image/upload/v1795005937/sudabelt/products/minimally-invasive-surgery/circular-stapler-cartridges-and-accessories_1.png"
+          "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2f/VIS/Loading%20Units_1st.png",
+          "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2g/7Wu/Loading%20Units_2nd.png",
+          "https://app.milanote.com/media/p/images/1WOFVF1OpcQW2h/JRj/Loading%20Units_3rd.png"
         ],
         "altText": "Loading Units"
       },
