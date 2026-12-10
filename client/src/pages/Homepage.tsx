@@ -8,6 +8,7 @@ import ComparisonTeaserSection from '../components/home/ComparisonTeaserSection'
 import FeaturedProjectSection from '../components/home/FeaturedProjectSection'
 import AwardsAndClientsSection from '../components/home/AwardsAndClientsSection'
 import LatestNewslettersSection from '../components/home/LatestNewslettersSection'
+import NigeriaDeliveryNetworkSection from '../components/home/NigeriaDeliveryNetworkSection'
 import PreFooterCTA from '../components/common/PreFooterCTA'
 
 const Homepage: React.FC = () => {
@@ -22,6 +23,7 @@ const Homepage: React.FC = () => {
       <FeaturedProjectSection />
       <AwardsAndClientsSection />
       <LatestNewslettersSection />
+      <NigeriaDeliveryNetworkSection />
       <PreFooterCTA />
     </div>
   )

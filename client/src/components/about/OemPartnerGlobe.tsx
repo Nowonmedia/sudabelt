@@ -31,6 +31,35 @@ function getTargetRotation(lat: number, lng: number): { x: number; y: number } {
   return { x, y }
 }
 
+function createSudabeltLabelSprite(): THREE.Sprite {
+  const canvas = document.createElement('canvas')
+  canvas.width = 256
+  canvas.height = 72
+  const ctx = canvas.getContext('2d')
+  if (ctx) {
+    ctx.fillStyle = 'rgba(0, 104, 55, 0.92)'
+    ctx.beginPath()
+    ctx.roundRect(8, 8, 240, 56, 28)
+    ctx.fill()
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'
+    ctx.lineWidth = 3
+    ctx.stroke()
+
+    ctx.fillStyle = '#FFFFFF'
+    ctx.font = 'bold 28px Plus Jakarta Sans, sans-serif'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillText('SUDABELT', 128, 37)
+  }
+
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false })
+  const sprite = new THREE.Sprite(mat)
+  sprite.scale.set(0.36, 0.1, 1)
+  return sprite
+}
+
 const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex }) => {
   const mountRef = useRef<HTMLDivElement | null>(null)
   const targetRotRef = useRef<{ x: number; y: number }>(
@@ -80,12 +109,20 @@ const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex
     const container = mountRef.current
     if (!container) return
 
-    const width = container.clientWidth || 640
-    const height = container.clientHeight || 640
+    const width = container.clientWidth || 440
+    const height = container.clientHeight || 440
 
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 200)
-    camera.position.z = 2.65
+    const updateCamera = (w: number, h: number) => {
+      const safeH = Math.max(h, 1)
+      const aspect = w / safeH
+      camera.aspect = aspect
+      const baseZ = 3.9
+      camera.position.z = aspect < 1 ? baseZ / aspect : baseZ
+      camera.updateProjectionMatrix()
+    }
+    updateCamera(width, height)
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
     renderer.setSize(width, height)
@@ -93,8 +130,8 @@ const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex
     container.innerHTML = ''
     container.appendChild(renderer.domElement)
 
-    // Deep-Space Starfield (earth3dmap.com aesthetic)
-    const starCount = 1400
+    // Deep-Space Starfield
+    const starCount = 1200
     const starPositions = new Float32Array(starCount * 3)
     for (let i = 0; i < starCount; i++) {
       const r = 18 + Math.random() * 40
@@ -115,7 +152,6 @@ const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex
     const starField = new THREE.Points(starGeo, starMat)
     scene.add(starField)
 
-    // Cinematic Orbit Lighting
     const ambient = new THREE.AmbientLight(0xcbd5e1, 0.95)
     scene.add(ambient)
     const sunLight = new THREE.DirectionalLight(0xffffff, 2.1)
@@ -125,8 +161,8 @@ const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex
     rimLight.position.set(-5, -2, -4)
     scene.add(rimLight)
 
-    // Globe Group
     const globeGroup = new THREE.Group()
+    globeGroup.position.y = 0.04
     scene.add(globeGroup)
 
     const loader = new THREE.TextureLoader()
@@ -135,7 +171,6 @@ const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex
     const specularTex = loader.load('/images/about/earth-specular.jpg')
     const cloudsTex = loader.load('/images/about/earth-clouds.png')
 
-    // Earth Sphere with realistic continents & ocean specular glint
     const earthGeo = new THREE.SphereGeometry(1, 72, 72)
     const earthMat = new THREE.MeshPhongMaterial({
       map: earthTex,
@@ -143,10 +178,8 @@ const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex
       specular: new THREE.Color(0x3b82f6),
       shininess: 22,
     })
-    const earthMesh = new THREE.Mesh(earthGeo, earthMat)
-    globeGroup.add(earthMesh)
+    globeGroup.add(new THREE.Mesh(earthGeo, earthMat))
 
-    // Rotating Cloud Layer
     const cloudsGeo = new THREE.SphereGeometry(1.012, 64, 64)
     const cloudsMat = new THREE.MeshPhongMaterial({
       map: cloudsTex,
@@ -157,7 +190,6 @@ const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex
     const cloudsMesh = new THREE.Mesh(cloudsGeo, cloudsMat)
     globeGroup.add(cloudsMesh)
 
-    // Rayleigh-scattering Atmospheric Fresnel Glow Shader
     const atmosGeo = new THREE.SphereGeometry(1.08, 64, 64)
     const atmosMat = new THREE.ShaderMaterial({
       vertexShader: `
@@ -179,16 +211,21 @@ const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex
       transparent: true,
     })
     const atmosMesh = new THREE.Mesh(atmosGeo, atmosMat)
+    atmosMesh.position.y = 0.04
     scene.add(atmosMesh)
 
-    // Lagos HQ Beacon (Emerald Green)
+    // Lagos HQ Beacon + "SUDABELT" Nigeria Point Label
     const lagosPos = latLngToVector3(LAGOS_COORDS.lat, LAGOS_COORDS.lng, 1.022)
     const lagosPin = new THREE.Mesh(
-      new THREE.SphereGeometry(0.025, 16, 16),
+      new THREE.SphereGeometry(0.028, 16, 16),
       new THREE.MeshBasicMaterial({ color: 0x10b981 })
     )
     lagosPin.position.copy(lagosPos)
     globeGroup.add(lagosPin)
+
+    const sudabeltSprite = createSudabeltLabelSprite()
+    sudabeltSprite.position.copy(latLngToVector3(LAGOS_COORDS.lat, LAGOS_COORDS.lng, 1.13))
+    globeGroup.add(sudabeltSprite)
 
     // Partner Markers
     markerMeshesRef.current = partners.map((p, idx) => {
@@ -204,7 +241,6 @@ const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex
       return pin
     })
 
-    // Arc Group
     const arcGroup = new THREE.Group()
     arcGroupRef.current = arcGroup
     globeGroup.add(arcGroup)
@@ -226,13 +262,14 @@ const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex
 
     const handleResize = () => {
       if (!mountRef.current) return
-      const w = mountRef.current.clientWidth || 640
-      const h = mountRef.current.clientHeight || 640
-      camera.aspect = w / h
-      camera.updateProjectionMatrix()
+      const w = mountRef.current.clientWidth || 440
+      const h = mountRef.current.clientHeight || 440
+      updateCamera(w, h)
       renderer.setSize(w, h)
     }
     window.addEventListener('resize', handleResize)
+    const resizeObserver = new ResizeObserver(handleResize)
+    resizeObserver.observe(container)
 
     let rafId = 0
     const animate = () => {
@@ -243,8 +280,8 @@ const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex
       while (diffY > Math.PI) diffY -= Math.PI * 2
       while (diffY < -Math.PI) diffY += Math.PI * 2
 
-      globeGroup.rotation.y += diffY * 0.055
-      globeGroup.rotation.x += (targetX - globeGroup.rotation.x) * 0.055
+      globeGroup.rotation.y += diffY * 0.06
+      globeGroup.rotation.x += (targetX - globeGroup.rotation.x) * 0.06
       cloudsMesh.rotation.y += 0.00045
       starField.rotation.y += 0.00012
 
@@ -256,6 +293,7 @@ const OemPartnerGlobe: React.FC<OemPartnerGlobeProps> = ({ partners, activeIndex
     return () => {
       window.cancelAnimationFrame(rafId)
       window.removeEventListener('resize', handleResize)
+      resizeObserver.disconnect()
       starGeo.dispose()
       starMat.dispose()
       earthGeo.dispose()

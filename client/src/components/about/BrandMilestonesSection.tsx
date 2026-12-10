@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { MapPin, X } from 'lucide-react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { HeaderTextReveal, SectionReveal } from '../common/Reveal'
@@ -105,6 +105,7 @@ const BrandMilestonesSection: React.FC = () => {
     offset: ['start start', 'end end'],
   })
 
+  // Scroll drives partner index when scrolling through the globe section
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const idx = Math.min(
       OEM_PARTNERS.length - 1,
@@ -115,6 +116,30 @@ const BrandMilestonesSection: React.FC = () => {
     }
   })
 
+  // Auto-scroll/cycle partner locations every 3s
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActivePartnerIdx((prev) => (prev + 1) % OEM_PARTNERS.length)
+    }, 3000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  // Clicking a dot scrolls smoothly to that partner's position in the section and activates it
+  const handleSelectPartnerDot = (idx: number) => {
+    setActivePartnerIdx(idx)
+    if (globeScrollRef.current) {
+      const el = globeScrollRef.current
+      const scrollable = el.offsetHeight - window.innerHeight
+      if (scrollable > 0) {
+        const targetTop =
+          el.getBoundingClientRect().top +
+          window.scrollY +
+          ((idx + 0.35) / OEM_PARTNERS.length) * scrollable
+        window.scrollTo({ top: targetTop, behavior: 'smooth' })
+      }
+    }
+  }
+
   const activePartner = OEM_PARTNERS[activePartnerIdx]
 
   return (
@@ -124,90 +149,90 @@ const BrandMilestonesSection: React.FC = () => {
       {/* =================================================================== */}
       <div
         ref={globeScrollRef}
-        className="relative h-[340vh] bg-[#020611] text-white"
+        className="relative h-[300vh] bg-[#020611] text-white"
       >
-        <div className="sticky top-16 h-[calc(100vh-4rem)] w-full overflow-hidden">
-          {/* Full-Bleed 3D Earth & Starfield Canvas */}
-          <div className="absolute inset-0 z-0">
-            <OemPartnerGlobe partners={OEM_PARTNERS} activeIndex={activePartnerIdx} />
-          </div>
-
-          {/* Subtle Top & Bottom Space Vignette for Crisp Text Legibility */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10"
-            style={{
-              background:
-                'radial-gradient(circle at center, rgba(2,6,17,0) 35%, rgba(2,6,17,0.72) 100%)',
-            }}
-          />
-
+        <div className="sticky top-16 h-[calc(100vh-4rem)] w-full flex flex-col justify-between py-4 sm:py-6 overflow-hidden">
           {/* Top Section Title */}
-          <div className="sudabelt-container relative z-20 pt-8 sm:pt-10 pointer-events-none">
-            <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="sudabelt-container relative z-20 shrink-0">
+            <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-sudabelt-blue mb-1.5">
+                <p className="text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.22em] text-sudabelt-blue mb-1">
                   GLOBAL OEM PARTNERSHIPS
                 </p>
-                <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight drop-shadow-md">
-                  From One Global Brand to Eight.
+                <h2 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+                  Representing 8 Global Partners.
                 </h2>
               </div>
-              <span className="text-xs font-mono text-white/80 tracking-wider">
-                {String(activePartnerIdx + 1).padStart(2, '0')} / 08 · Scroll to explore
+              <span className="text-[11px] font-mono text-white/80 tracking-wider">
+                {String(activePartnerIdx + 1).padStart(2, '0')} / 08 · Auto-rotating (3s)
               </span>
             </div>
           </div>
 
-          {/* Pure Floating Typography Directly Over the Globe (No Boxy Card!) */}
-          <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-end pb-14 sm:pb-16 px-4 text-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activePartner.name}
-                initial={{ opacity: 0, y: 24, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -18, scale: 0.96 }}
-                transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-                className="max-w-3xl"
-              >
-                <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.26em] text-[#38BDF8] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] block mb-2">
-                  {activePartner.category}
-                </span>
-
-                <h3 className="text-4xl sm:text-6xl lg:text-[64px] font-black text-white tracking-tight leading-none drop-shadow-[0_6px_28px_rgba(0,0,0,0.92)]">
-                  {activePartner.name}
-                </h3>
-
-                <div className="mt-3 flex items-center justify-center gap-2 text-xs sm:text-sm text-white/90 font-semibold drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                  <MapPin className="w-4 h-4 text-[#38BDF8] shrink-0" />
-                  <span>{activePartner.locationLabel}</span>
-                  <span className="text-white/45">→</span>
-                  <span className="text-emerald-400">Lagos, Nigeria</span>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Minimal Floating Indicator Dots (Zero Clunky Button Labels) */}
-            <div className="pointer-events-auto mt-6 flex items-center gap-2.5">
-              {OEM_PARTNERS.map((partner, idx) => {
-                const isActive = idx === activePartnerIdx
-                return (
-                  <button
-                    key={partner.name}
-                    type="button"
-                    onClick={() => setActivePartnerIdx(idx)}
-                    aria-label={`View ${partner.name}`}
-                    title={partner.name}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      isActive
-                        ? 'w-9 bg-[#38BDF8] shadow-[0_0_12px_rgba(56,189,248,0.8)]'
-                        : 'w-2 bg-white/35 hover:bg-white/75'
-                    }`}
-                  />
-                )
-              })}
-            </div>
+          {/* Full-bleed Deep-Space Starfield + Complete Round 3D Earth Globe */}
+          <div className="absolute inset-0 z-0">
+            <OemPartnerGlobe partners={OEM_PARTNERS} activeIndex={activePartnerIdx} />
           </div>
+
+          {/* Subtle bottom gradient for crisp text contrast over the Earth */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-44 z-10"
+            style={{
+              background:
+                'linear-gradient(to top, rgba(2,6,17,0.88) 0%, rgba(2,6,17,0.45) 55%, rgba(2,6,17,0) 100%)',
+            }}
+          />
+
+          {/* Floating Partner Typography & Dots Overlaid On Top of the Globe */}
+          <div className="pointer-events-none relative z-20 mt-auto text-center px-4 pb-1">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activePartner.name}
+                  initial={{ opacity: 0, y: 14, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12, scale: 0.97 }}
+                  transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                  className="max-w-3xl mx-auto"
+                >
+                  <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.24em] text-[#38BDF8] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] block mb-1">
+                    {activePartner.category}
+                  </span>
+
+                  <h3 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-none drop-shadow-[0_6px_24px_rgba(0,0,0,0.95)]">
+                    {activePartner.name}
+                  </h3>
+
+                  <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-white/95 font-semibold drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+                    <MapPin className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                    <span>{activePartner.locationLabel}</span>
+                    <span className="text-white/50">→</span>
+                    <span className="text-emerald-400 font-bold">Sudabelt · Lagos, Nigeria</span>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Clickable Partner Dots (Scrolls you directly to that partner) */}
+              <div className="pointer-events-auto mt-3.5 flex items-center justify-center gap-2">
+                {OEM_PARTNERS.map((partner, idx) => {
+                  const isActive = idx === activePartnerIdx
+                  return (
+                    <button
+                      key={partner.name}
+                      type="button"
+                      onClick={() => handleSelectPartnerDot(idx)}
+                      aria-label={`Jump to ${partner.name}`}
+                      title={`${String(idx + 1).padStart(2, '0')} · ${partner.name}`}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        isActive
+                          ? 'w-9 bg-[#38BDF8] shadow-[0_0_12px_rgba(56,189,248,0.85)]'
+                          : 'w-2 bg-white/40 hover:bg-white/80'
+                      }`}
+                    />
+                  )
+                })}
+              </div>
+            </div>
         </div>
       </div>
 

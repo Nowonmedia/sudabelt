@@ -65,8 +65,8 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
   },
 ]
 
-// Reveal all 5 milestones by 66% scroll so the final two cards linger comfortably in view
-const REVEAL_THRESHOLDS = [0, 0.14, 0.30, 0.48, 0.66]
+// All 5 milestones reveal by 62% scroll, leaving 38% (~180vh) of lingering dwell time on the final two cards
+const REVEAL_THRESHOLDS = [0, 0.14, 0.30, 0.46, 0.62]
 
 export const OurStorySection: React.FC = () => {
   const stickyScrollRef = useRef<HTMLDivElement | null>(null)
@@ -83,8 +83,9 @@ export const OurStorySection: React.FC = () => {
     restDelta: 0.001,
   })
 
-  // Finish panning to the last two cards by 80% so 80%->100% is pure lingering reading time
-  const trackX = useTransform(smoothProgress, [0, 0.8], ['0%', '-50%'])
+  // Pan across so the last two cards (Our Mission & Today) sit centered inside the viewport by 68%,
+  // then hold completely still from 68% -> 100% so visitors can read them before moving on.
+  const trackX = useTransform(smoothProgress, [0, 0.68], ['0%', '-42%'])
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     let count = 1
@@ -100,43 +101,43 @@ export const OurStorySection: React.FC = () => {
 
   return (
     <section className="relative bg-white border-y border-sudabelt-border">
-      {/* Desktop: Long Immersive Sticky Scroll Stage (460vh) */}
-      <div ref={stickyScrollRef} className="hidden lg:block relative h-[460vh]">
-        <div className="sticky top-16 h-[calc(100vh-4rem)] flex flex-col justify-center overflow-hidden py-8">
+      {/* Desktop: Long Immersive Sticky Scroll Stage (480vh) */}
+      <div ref={stickyScrollRef} className="hidden lg:block relative h-[480vh]">
+        <div className="sticky top-16 h-[calc(100vh-4rem)] flex flex-col justify-center overflow-hidden py-4">
           {/* Header */}
-          <div className="sudabelt-container mb-6">
+          <div className="sudabelt-container mb-3">
             <div className="flex items-end justify-between gap-6">
               <div className="max-w-3xl">
                 <SectionReveal direction="up" delay={0.05}>
-                  <div className="flex items-center gap-3 mb-2">
+                  <div className="flex items-center gap-3 mb-1.5">
                     <span className="w-8 h-0.75 bg-sudabelt-red rounded-xs" />
-                    <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-sudabelt-green">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-sudabelt-green">
                       OUR STORY, VISION &amp; MISSION
                     </span>
                   </div>
                 </SectionReveal>
 
                 <HeaderTextReveal>
-                  <h2 className="text-3xl xl:text-[40px] font-extrabold text-sudabelt-navy tracking-tight leading-tight">
+                  <h2 className="text-2xl xl:text-[36px] font-extrabold text-sudabelt-navy tracking-tight leading-tight">
                     A Legacy of Healthcare Transformation.
                   </h2>
                 </HeaderTextReveal>
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
-                <span className="text-xs font-mono font-bold text-sudabelt-navy bg-sudabelt-surface px-4 py-2 rounded-full border border-sudabelt-border">
+                <span className="text-xs font-mono font-bold text-sudabelt-navy bg-sudabelt-surface px-4 py-1.5 rounded-full border border-sudabelt-border">
                   Milestone {String(revealedCount).padStart(2, '0')} / 05 · Keep scrolling
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Spacious Horizontal Alternating Track */}
+          {/* Spacious Horizontal Alternating Track Sized to Fit Comfortably Inside Viewport */}
           <div className="sudabelt-container">
-            <div className="relative overflow-hidden py-4">
+            <div className="relative overflow-hidden py-2">
               <motion.div
                 style={{ x: trackX }}
-                className="relative flex items-center gap-10 xl:gap-12 w-max will-change-transform pr-16"
+                className="relative flex items-center gap-7 xl:gap-9 w-max will-change-transform pr-12"
               >
                 {/* Central Horizontal Dashed Spine */}
                 <div
@@ -160,7 +161,7 @@ export const OurStorySection: React.FC = () => {
                   return (
                     <div
                       key={item.id}
-                      className="relative w-92.5 xl:w-102.5 h-135 shrink-0 flex flex-col justify-between"
+                      className="relative w-[320px] xl:w-[355px] h-[420px] xl:h-[450px] shrink-0 flex flex-col justify-between"
                     >
                       {/* Center Node Pill on Spine */}
                       <motion.div
@@ -170,7 +171,7 @@ export const OurStorySection: React.FC = () => {
                             : { scale: 0.72, opacity: 0.3 }
                         }
                         transition={{ type: 'spring', stiffness: 150, damping: 20 }}
-                        className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 px-4 py-1.5 rounded-full font-mono text-xs font-extrabold tracking-wide shadow-md border-2 border-white ${
+                        className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 px-3.5 py-1 rounded-full font-mono text-[11px] font-extrabold tracking-wide shadow-md border-2 border-white ${
                           isVision
                             ? 'bg-sudabelt-navy text-white'
                             : isMission
@@ -190,21 +191,21 @@ export const OurStorySection: React.FC = () => {
                         transition={{ duration: 0.45, ease: 'easeOut' }}
                         style={{ originY: isTop ? 1 : 0 }}
                         className={`absolute left-1/2 -translate-x-1/2 w-0.5 bg-sudabelt-green/60 z-10 ${
-                          isTop ? 'top-[calc(50%-48px)] h-8' : 'top-[calc(50%+16px)] h-8'
+                          isTop ? 'top-[calc(50%-38px)] h-6' : 'top-[calc(50%+14px)] h-6'
                         }`}
                       />
 
-                      {/* Larger Alternating Card Above / Below Spine */}
-                      <div className={isTop ? 'mt-0 mb-auto pb-14' : 'mt-auto mb-0 pt-14'}>
+                      {/* Alternating Card Above / Below Spine */}
+                      <div className={isTop ? 'mt-0 mb-auto pb-10' : 'mt-auto mb-0 pt-10'}>
                         <motion.div
                           initial={false}
                           animate={
                             isRevealed
                               ? { opacity: 1, y: 0, scale: 1 }
-                              : { opacity: 0, y: isTop ? -36 : 36, scale: 0.92 }
+                              : { opacity: 0, y: isTop ? -30 : 30, scale: 0.92 }
                           }
                           transition={{ type: 'spring', stiffness: 105, damping: 18 }}
-                          className={`rounded-2xl p-6 xl:p-7 border shadow-sm hover:shadow-card transition-shadow duration-300 ${
+                          className={`rounded-2xl p-5 xl:p-6 border shadow-sm hover:shadow-card transition-shadow duration-300 ${
                             isVision
                               ? 'bg-sudabelt-navy text-white border-sudabelt-navy'
                               : isMission
@@ -212,9 +213,9 @@ export const OurStorySection: React.FC = () => {
                                 : 'bg-sudabelt-surface text-sudabelt-navy border-sudabelt-border hover:border-sudabelt-green/60'
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2 mb-2.5">
+                          <div className="flex items-center justify-between gap-2 mb-2">
                             <span
-                              className={`text-[11px] font-bold uppercase tracking-[0.14em] ${
+                              className={`text-[10.5px] font-bold uppercase tracking-[0.14em] ${
                                 isVision || isMission ? 'text-sudabelt-blue' : 'text-sudabelt-green'
                               }`}
                             >
@@ -230,7 +231,7 @@ export const OurStorySection: React.FC = () => {
                           </div>
 
                           <h3
-                            className={`text-lg xl:text-xl font-extrabold leading-snug mb-2.5 ${
+                            className={`text-base xl:text-lg font-extrabold leading-snug mb-2 ${
                               isVision || isMission ? 'text-white' : 'text-sudabelt-navy'
                             }`}
                           >
@@ -238,7 +239,7 @@ export const OurStorySection: React.FC = () => {
                           </h3>
 
                           <p
-                            className={`text-xs xl:text-sm leading-relaxed ${
+                            className={`text-xs xl:text-[13px] leading-relaxed ${
                               isVision || isMission ? 'text-white/90' : 'text-sudabelt-body'
                             }`}
                           >
@@ -277,7 +278,7 @@ export const OurStorySection: React.FC = () => {
               return (
                 <div
                   key={item.id}
-                  className={`w-[84vw] sm:w-90 shrink-0 snap-start rounded-2xl p-6 border shadow-xs ${
+                  className={`w-[84vw] sm:w-[360px] shrink-0 snap-start rounded-2xl p-6 border shadow-xs ${
                     isVision
                       ? 'bg-sudabelt-navy text-white border-sudabelt-navy'
                       : isMission
