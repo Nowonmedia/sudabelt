@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router'
 import { HeaderTextReveal, SectionReveal } from '../common/Reveal'
+import TypewriterText from '../common/TypewriterText'
 
 const ExecutiveMessageSection: React.FC = () => {
   return (
@@ -11,7 +12,11 @@ const ExecutiveMessageSection: React.FC = () => {
             <div className="w-5.5 h-0.75 bg-sudabelt-red rounded-mark mb-3" />
             <span className="text-eyebrow text-sudabelt-green">EXECUTIVE MESSAGE</span>
             <h2 className="text-section-heading text-sudabelt-navy mt-2.5 max-w-190">
-              Transforming Healthcare Delivery Across Africa.
+              <TypewriterText
+                text="Transforming Healthcare Delivery Across Africa."
+                speedMs={24}
+                cursorClassName="text-sudabelt-green"
+              />
             </h2>
           </HeaderTextReveal>
 

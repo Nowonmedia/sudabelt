@@ -386,7 +386,7 @@ const RFQPage: React.FC = () => {
         body: JSON.stringify(payload),
       })
 
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
 
       if (!res.ok) {
         throw new Error(data.message || 'Failed to submit RFQ. Please try again or reach out on WhatsApp.')

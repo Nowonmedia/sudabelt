@@ -1,7 +1,35 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router'
+import { motion } from 'framer-motion'
 import { Check, X, Minus } from 'lucide-react'
 import { HeaderTextReveal, SectionReveal } from '../common/Reveal'
+import TypewriterText from '../common/TypewriterText'
+
+type PartnerMode = 'sudabelt' | 'importers' | 'retailers'
+
+const PARTNER_SCORE_DATA: Record<
+  PartnerMode,
+  { label: string; uptimeScore: number; slaText: string; barColor: string }
+> = {
+  sudabelt: {
+    label: 'Sudabelt Turnkey Standard',
+    uptimeScore: 99,
+    slaText: '< 24hr SLA + Full OEM Warranty & Staff Training',
+    barColor: 'bg-sudabelt-green',
+  },
+  importers: {
+    label: 'Standard Importers',
+    uptimeScore: 38,
+    slaText: 'Box-drop only • No local biomedical engineering SLA',
+    barColor: 'bg-amber-500',
+  },
+  retailers: {
+    label: 'Catalog Retailers',
+    uptimeScore: 25,
+    slaText: 'Zero site engineering • Inconsistent consumable stock',
+    barColor: 'bg-red-500',
+  },
+}
 
 interface ComparisonRow {
   criterion: string
@@ -53,6 +81,9 @@ const renderCompetitorCell = (status: 'deficient' | 'partial') => {
 }
 
 const ComparisonTeaserSection: React.FC = () => {
+  const [selectedMode, setSelectedMode] = useState<PartnerMode>('sudabelt')
+  const activeScore = PARTNER_SCORE_DATA[selectedMode]
+
   return (
     <section className="bg-sudabelt-green-tint py-20 lg:py-24 border-y border-sudabelt-sage/40">
       <SectionReveal className="sudabelt-container">
@@ -62,13 +93,50 @@ const ComparisonTeaserSection: React.FC = () => {
             <HeaderTextReveal>
               <span className="text-eyebrow text-sudabelt-green">WHY SUDABELT</span>
               <h2 className="text-section-heading text-sudabelt-navy mt-3">
-                A Machine Is Only as Good as the Partner Behind It.
+                <TypewriterText
+                  text="A Machine Is Only as Good as the Partner Behind It."
+                  speedMs={24}
+                  cursorClassName="text-sudabelt-green"
+                />
               </h2>
             </HeaderTextReveal>
             <p className="text-[15.5px] leading-[25.5px] text-sudabelt-body mt-4">
               Compare Sudabelt’s turnkey standard against standard importers and catalog retailers
               across setup, training and maintenance.
             </p>
+
+            {/* Interactive Reliability Score Switcher */}
+            <div className="mt-6 p-4 rounded-xl bg-white border border-sudabelt-sage/60 shadow-2xs">
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                {(['sudabelt', 'importers', 'retailers'] as PartnerMode[]).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setSelectedMode(mode)}
+                    className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                      selectedMode === mode
+                        ? 'bg-sudabelt-navy text-white'
+                        : 'bg-sudabelt-surface text-sudabelt-body hover:text-sudabelt-navy'
+                    }`}
+                  >
+                    {mode === 'sudabelt' ? 'Sudabelt' : mode === 'importers' ? 'Importers' : 'Retailers'}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center justify-between text-xs font-bold text-sudabelt-navy mb-1.5">
+                <span>{activeScore.label}</span>
+                <span className="font-mono">{activeScore.uptimeScore}% Lifecycle Readiness</span>
+              </div>
+              <div className="w-full h-2.5 bg-sudabelt-surface rounded-full overflow-hidden">
+                <motion.div
+                  initial={false}
+                  animate={{ width: `${activeScore.uptimeScore}%` }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+                  className={`h-full rounded-full ${activeScore.barColor}`}
+                />
+              </div>
+              <p className="text-[11px] text-sudabelt-muted mt-2 font-medium">{activeScore.slaText}</p>
+            </div>
 
             <div className="mt-7">
               <Link

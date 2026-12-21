@@ -58,13 +58,68 @@ export const HeaderTextReveal: React.FC<HeaderTextRevealProps> = ({
 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 24, clipPath: 'inset(0 0 18% 0)' }}
+      whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' }}
       viewport={{ once: false, amount: 0.25 }}
       transition={{
-        duration: 0.58,
+        duration: 0.65,
         delay,
         ease: [0.16, 1, 0.3, 1],
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+interface StaggerGridProps {
+  children: React.ReactNode
+  className?: string
+  staggerDelay?: number
+}
+
+export const StaggerGrid: React.FC<StaggerGridProps> = ({
+  children,
+  className = '',
+  staggerDelay = 0.08,
+}) => {
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: false, amount: 0.12 }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: staggerDelay,
+          },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+export const StaggerItem: React.FC<{ children: React.ReactNode; className?: string }> = ({
+  children,
+  className = '',
+}) => {
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 24 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.55,
+            ease: [0.16, 1, 0.3, 1],
+          },
+        },
       }}
       className={className}
     >

@@ -4,6 +4,7 @@ import { Search, Check, SlidersHorizontal, X, ChevronDown, ChevronLeft, ChevronR
 import { toast } from 'react-toastify'
 import { useProducts, type ApiProduct } from '../api/api'
 import { useQuote } from '../context/QuoteContext'
+import ConsumableImageSlider from '../components/common/ConsumableImageSlider'
 
 interface CategoryOption {
   slug: string
@@ -95,6 +96,16 @@ function getProductImage(product: ApiProduct, width = 480): string {
     return raw.replace('/image/upload/', `/image/upload/w_${width},f_auto,q_auto/`)
   }
   return raw
+}
+
+function getAllProductCardImages(product: ApiProduct): string[] {
+  const rawList = [
+    ...(product.galleryImages || []),
+    ...(product.images?.contextualGallery || []),
+    product.primaryImage,
+    product.images?.primaryCutout,
+  ].filter((u): u is string => Boolean(u && u.trim()))
+  return Array.from(new Set(rawList))
 }
 
 const ProductsPage: React.FC = () => {
@@ -311,9 +322,9 @@ const ProductsPage: React.FC = () => {
               </h1>
 
               <p className="text-sm sm:text-base text-sudabelt-body mt-4 max-w-lg leading-relaxed">
-                Sudabelt Medical delivers integrated healthcare solutions that strengthen healthcare
-                systems across Africa. Explore our portfolio of advanced medical technologies and
-                medical consumables.
+                Sudabelt Medical delivers integrated healthcare solutions that strengthen healthcare systems across Africa. 
+                Explore a selection of our featured technologies and consumables. As an authorised distributor, 
+                we provide access to the full range of solutions across our partners' portfolios, ensuring you can source the technologies you need through one trusted partner.
               </p>
 
               {/* Search Input */}
@@ -435,10 +446,10 @@ const ProductsPage: React.FC = () => {
       {/* =====================================================================
           CATEGORY TABS BAR
       ===================================================================== */}
-      <div className="border-t-2 border-sudabelt-green border-b  bg-white sticky top-0 z-20">
+      <div className="border-t-2 border-b border-sudabelt-border bg-white sticky top-0 z-20">
         <div className="sudabelt-container">
           <div
-            className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar [&::-webkit-scrollbar]:hidden"
+            className="flex items-center justify-between gap-4 lg:gap-5 overflow-x-auto no-scrollbar [&::-webkit-scrollbar]:hidden"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {PORTFOLIO_CATEGORIES.map((cat) => {
@@ -448,10 +459,10 @@ const ProductsPage: React.FC = () => {
                   key={cat.slug}
                   type="button"
                   onClick={() => handleCategoryChange(cat.slug)}
-                  className={`px-3.5 py-2 my-2.5 rounded-control text-xs sm:text-[13px] font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`py-3.5 text-xs lg:text-[13px] font-bold whitespace-nowrap border-b-2 transition-colors cursor-pointer shrink-0 ${
                     isActive
-                      ? 'bg-sudabelt-green text-white shadow-xs'
-                      : 'text-sudabelt-body hover:text-sudabelt-navy hover:bg-slate-100'
+                      ? 'border-sudabelt-green text-sudabelt-green'
+                      : 'border-transparent text-sudabelt-body hover:text-sudabelt-navy'
                   }`}
                 >
                   {cat.shortLabel}
@@ -676,42 +687,20 @@ const ProductsPage: React.FC = () => {
                       1
                     const inTray = isInTray(product._id || product.slug)
 
-                    // CONSUMABLE CARD: Only image and name (not attached to any OEM partner, no summary/description)
+                    // CONSUMABLE CARD: Image slider (when multiple images) + name (not attached to any OEM partner)
                     if (isConsumable) {
+                      const consumableImages = getAllProductCardImages(product)
                       return (
                         <article
                           key={product._id || product.slug}
                           className="rounded-xl border border-sudabelt-green/25 bg-white p-3.5 flex flex-col justify-between hover:border-sudabelt-green/60 hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300"
                         >
                           <div>
-                            <div className="relative rounded-lg bg-[#EAEFF2] h-56 p-3.5 flex flex-col justify-between overflow-hidden group">
-                              <div className="flex items-center justify-between gap-2 z-10">
-                                <span className="px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wide bg-sudabelt-blue text-white">
-                                  Consumable
-                                </span>
-                                {galleryCount > 1 && (
-                                  <span className="text-[10px] font-semibold text-sudabelt-navy/75">
-                                    {galleryCount} images
-                                  </span>
-                                )}
-                              </div>
-
-                              <div className="flex-1 flex items-center justify-center my-2 overflow-hidden">
-                                {imgUrl && (
-                                  <img
-                                    src={imgUrl}
-                                    alt={product.name}
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="max-h-36 w-auto object-contain mx-auto group-hover:scale-105 transition-transform duration-300"
-                                  />
-                                )}
-                              </div>
-
-                              <div className="text-[10px] text-sudabelt-muted z-10">
-                                <span>{product.categoryLabel || product.category.replace(/-/g, ' ')}</span>
-                              </div>
-                            </div>
+                            <ConsumableImageSlider
+                              images={consumableImages}
+                              alt={product.name}
+                              categoryLabel={product.categoryLabel || product.category.replace(/-/g, ' ')}
+                            />
 
                             <div className="pt-3.5 px-1">
                               <h2 className="text-base sm:text-[17px] font-extrabold text-sudabelt-navy leading-snug">

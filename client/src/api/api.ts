@@ -256,15 +256,38 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     ...((options.headers as Record<string, string>) || {}),
   }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    ...options,
-    headers,
-    credentials: 'include',
-  })
+  const controller = new AbortController()
+  const timeoutId = typeof window !== 'undefined'
+    ? window.setTimeout(() => controller.abort(), 25000)
+    : undefined
+
+  let response: Response
+  try {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      ...options,
+      headers,
+      credentials: 'include',
+      signal: options.signal ?? controller.signal,
+    })
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw new ApiError('Request timed out. Please check your connection and try again.', 408)
+    }
+    throw err
+  } finally {
+    if (timeoutId !== undefined) window.clearTimeout(timeoutId)
+  }
 
   const data = await response.json().catch(() => ({}))
 
   if (!response.ok) {
+    if (
+      response.status === 401 &&
+      typeof window !== 'undefined' &&
+      (endpoint.startsWith('/admin') || endpoint === '/auth/me')
+    ) {
+      localStorage.removeItem('sbm_admin_token')
+    }
     throw new ApiError(
       data.message || `Request failed with status ${response.status}`,
       response.status,
@@ -528,8 +551,8 @@ export const api = {
     }),
 
   // Uploads
-  adminUploadMedia: (payload: { fileName: string; fileData: string; mimeType?: string }) =>
-    request<{ success: boolean; url: string; fileName: string; sizeBytes: number }>('/admin/upload', {
+  adminUploadMedia: (payload: { fileName: string; fileData: string; mimeType?: string; folder?: string }) =>
+    request<{ success: boolean; url: string; fileName: string; sizeBytes?: number; secureUrl?: string; publicId?: string; provider?: string }>('/admin/upload', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
@@ -546,7 +569,7 @@ export const api = {
 
   adminGetTickets: (params?: { type?: string }) =>
     request<{ success: boolean; count: number; data: ApiSupportTicket[] }>(
-      `/admin/support-tickets${params?.type ? `?type=${params.type}` : ''}`
+      `/admin/support-tickets${params?.type ? `?type=${encodeURIComponent(params.type)}` : ''}`
     ),
 
   adminUpdateTicket: (id: string, payload: { status: string; resolutionNotes?: string }) =>

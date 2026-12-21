@@ -14,7 +14,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   {
     name: 'Bashir Eltayeb',
     role: 'Co-Founder & Chief Executive Officer',
-    avatar: '/images/team/bashir-eltayeb.jpg',
+    avatar: '/images/team/bashir-eltayeb.webp',
     shortBio:
       "Guides Sudabelt's strategic expansion, forging alliances with global OEM manufacturers and overseeing turnkey clinical delivery across Africa.",
     fullBio:
@@ -41,11 +41,11 @@ const TEAM_MEMBERS: TeamMember[] = [
   {
     name: 'Allan Alberto Klein',
     role: 'Operations Director',
-    avatar: '/images/team/allan-klein.jpg',
+    avatar: '/images/team/allan-klein.webp',
     shortBio:
-      'Over 22 years of operations and supply chain leadership. Certified ISO 9001:2015 Lead Auditor overseeing quality and retail hospital hubs.',
+      'Over 23 years of operations and supply chain leadership. Certified ISO 9001:2015 Lead Auditor overseeing quality and retail hospital hubs.',
     fullBio:
-      'Allan Alberto-Klein is an accomplished executive with over 22 years of experience in Operations, Supply Chain, Human Resources, and Administration across manufacturing, fast-moving consumer goods, and services industries. He is also a guest lecturer.\n\nAllan holds an HND, PGD, MSc, M.LSCM, and MBA from Lagos State Polytechnic, Miva Open University, Rome Business School, Valencian International University (VIU) Spain, and the College of Supply Chain. He is an ISO 9001:2015 QMS Certified Lead Auditor/Facilitator, and a Certified Professional Logistician from the Canadian Logistics Institute, Ontario. He is a member of several local and foreign professional bodies and institutions.\n\nHis career includes progressive leadership roles at leading organizations including SevenUp Bottling Company, Sidel, Markem Imaje, and SBA Group Nigeria. At Sudabelt Medical, he oversees Operations, Human Resources, Administration, Supply Chain, Quality Assurance, and Retail Operations across all Sudabelt Medical offices and hubs.\n\nKnown for driving operational excellence and process optimization, Allan brings a strategic, results-driven approach to building high-performing teams and resilient business operations.',
+      'Allan Alberto-Klein is an accomplished executive with over 23 years of experience in Operations, Supply Chain, Human Resources, and Administration across manufacturing, fast-moving consumer goods, and services industries. He is also a guest lecturer.\n\nAllan holds an HND, PGD, MSc, M.LSCM, and MBA from Lagos State Polytechnic, Miva Open University, Rome Business School, Valencian International University (VIU) Spain, and the College of Supply Chain. He is an ISO 9001:2015 QMS Certified Lead Auditor/Facilitator, and a Certified Professional Logistician from the Canadian Logistics Institute, Ontario. He is a member of several local and foreign professional bodies and institutions.\n\nHis career includes progressive leadership roles at leading organizations including SevenUp Bottling Company, Sidel, Markem Imaje, and SBA Group Nigeria. At Sudabelt Medical, he oversees Operations, Human Resources, Administration, Supply Chain, Quality Assurance, and Retail Operations across all Sudabelt Medical offices and hubs.\n\nKnown for driving operational excellence and process optimization, Allan brings a strategic, results-driven approach to building high-performing teams and resilient business operations.',
   },
   {
     name: 'Bukky Adetunji',

@@ -9,6 +9,7 @@ import { toast } from 'react-toastify'
 import { API_BASE_URL, useProductDetail, useProducts, type ApiProduct } from '../api/api'
 import { useQuote } from '../context/QuoteContext'
 import LeadMagnetModal from '../components/common/LeadMagnetModal'
+import ConsumableImageSlider from '../components/common/ConsumableImageSlider'
 
 const PORTFOLIO_CATEGORIES = [
   { slug: 'all', shortLabel: 'All' },
@@ -40,6 +41,29 @@ function getImageModelLabel(url: string): string | null {
   if (lower.includes('maccura-f880')) return 'Maccura F880'
   return null
 }
+
+const MIS_VIDEO_PROCESSOR_ATTACHMENTS = [
+  {
+    id: 'ezisurg-portable-video-processor-esp30',
+    slug: 'ezisurg-portable-video-processor-esp30',
+    name: 'Portable Video Processor (ESP30)',
+    subtitle: 'Mobile Endoscopic & Cysto-Nephroscope Attachment',
+    description:
+      'Compact, lightweight portable video processor designed to pair with Ezisurg MIS probes for flexible bedside, urology, and operating-room endoscopic visualization.',
+    imageUrl:
+      'https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3C/dZN/portable%20video%20processor.png',
+  },
+  {
+    id: 'ezisurg-desktop-video-processor-esp20',
+    slug: 'ezisurg-desktop-video-processor-esp20',
+    name: 'Desktop Video Processor (ESP20)',
+    subtitle: 'Full-HD Operating Room Console Attachment',
+    description:
+      'High-definition desktop video processor unit built to connect seamlessly with Ezisurg MIS probes and imaging systems for crisp surgical tower integration.',
+    imageUrl:
+      'https://app.milanote.com/media/p/images/1WOJ3E1OpcQW3G/ZPs/desktop%20video%20processor.png',
+  },
+]
 
 // Convert any YouTube URL (watch?v=, youtu.be, embed) or default to verified playable OEM video
 function getYouTubeEmbedUrl(url?: string, category?: string, brand?: string): string {
@@ -311,7 +335,7 @@ const ProductDetailPage: React.FC = () => {
           {showCategoriesBar && (
             <div className="mb-6 border-t-2 border-sudabelt-green border-b border-sudabelt-border bg-white rounded-b-lg shadow-xs px-4">
               <div
-                className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar [&::-webkit-scrollbar]:hidden"
+                className="flex items-center justify-between gap-4 lg:gap-5 overflow-x-auto no-scrollbar [&::-webkit-scrollbar]:hidden"
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 {PORTFOLIO_CATEGORIES.map((cat) => {
@@ -322,7 +346,7 @@ const ProductDetailPage: React.FC = () => {
                     <Link
                       key={cat.slug}
                       to={targetUrl}
-                      className={`py-3.5 text-xs sm:text-[13px] font-bold whitespace-nowrap border-b-2 transition-colors ${
+                      className={`py-3.5 text-xs lg:text-[13px] font-bold whitespace-nowrap border-b-2 transition-colors shrink-0 ${
                         isActive
                           ? 'border-sudabelt-green text-sudabelt-green'
                           : 'border-transparent text-sudabelt-body hover:text-sudabelt-navy'
@@ -337,8 +361,9 @@ const ProductDetailPage: React.FC = () => {
           )}
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* LEFT COLUMN (~60%): PRODUCT IMAGE VIEWER + THUMBNAILS + SHARE */}
-            <div className="lg:col-span-7 bg-white rounded-lg border border-sudabelt-border p-6">
+            {/* LEFT COLUMN (~60%): PRODUCT IMAGE VIEWER + THUMBNAILS + SHARE (+ MIS ATTACHMENTS) */}
+            <div className="lg:col-span-7 space-y-5">
+              <div className="bg-white rounded-lg border border-sudabelt-border p-6">
               <div className="relative rounded-xl bg-[#F6F8FA] min-h-95 sm:min-h-110 flex items-center justify-center p-6 overflow-hidden group">
                 <span className="absolute top-3 left-3 px-3 py-1 rounded text-[10.5px] font-bold tracking-wide uppercase bg-sudabelt-navy text-white z-10">
                   {isConsumable ? 'Consumable' : 'Medical Equipment'}
@@ -414,6 +439,85 @@ const ProductDetailPage: React.FC = () => {
                   Code: {productCode}
                 </div>
               </div>
+              </div>
+
+              {/* MIS VIDEO PROCESSOR ATTACHMENTS (AT A GLANCE IN LEFT COLUMN SPACE) */}
+              {product.category === 'minimally-invasive-surgery' && !isConsumable && (
+                <div className="bg-white rounded-lg border border-sudabelt-border p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-sudabelt-border">
+                    <div>
+                      <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-sudabelt-green block">
+                        SYSTEM ATTACHMENTS
+                      </span>
+                      <h3 className="text-sm sm:text-base font-extrabold text-sudabelt-navy mt-0.5">
+                        Compatible Video Processor Attachments
+                      </h3>
+                    </div>
+                    <span className="text-[10.5px] font-semibold text-sudabelt-muted">
+                      Supplied alongside MIS probes
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {MIS_VIDEO_PROCESSOR_ATTACHMENTS.map((att) => {
+                      const inAttTray = isInTray(att.id)
+                      return (
+                        <div
+                          key={att.id}
+                          className="rounded-xl bg-[#F8FAFC] border border-sudabelt-border p-3.5 flex items-center gap-3.5 hover:border-sudabelt-green/60 transition-colors"
+                        >
+                          <div className="w-20 h-20 rounded-lg bg-[#EAEFF2] p-2 flex items-center justify-center shrink-0 relative">
+                            <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[8px] font-bold uppercase tracking-wide bg-sudabelt-navy text-white">
+                              Attachment
+                            </span>
+                            <img
+                              src={att.imageUrl}
+                              alt={att.name}
+                              loading="lazy"
+                              className="max-h-14 w-auto object-contain"
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="text-xs sm:text-[13px] font-extrabold text-sudabelt-navy leading-snug">
+                              {att.name}
+                            </h4>
+                            <p className="text-[11px] text-sudabelt-muted mt-0.5 line-clamp-2 leading-snug">
+                              {att.subtitle}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                addItem({
+                                  id: att.id,
+                                  slug: att.slug,
+                                  name: att.name,
+                                  brand: product.brand,
+                                  category: categoryDisplay,
+                                  isConsumable: false,
+                                  imageUrl: att.imageUrl,
+                                  quantity: 1,
+                                })
+                                toast.success(`Added "${att.name}" to your RFQ Tray`, {
+                                  position: 'bottom-right',
+                                  autoClose: 2500,
+                                })
+                              }}
+                              className={`mt-2 h-7 px-2.5 rounded-control font-extrabold text-[10px] uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center gap-1 ${
+                                inAttTray
+                                  ? 'bg-sudabelt-green text-white'
+                                  : 'bg-sudabelt-blue hover:bg-sudabelt-green text-white'
+                              }`}
+                            >
+                              {inAttTray ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                              <span>{inAttTray ? 'IN TRAY' : 'ADD ATTACHMENT'}</span>
+                            </button>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* RIGHT COLUMN (~40%): KONGA BUY/PROCUREMENT BOX + DELIVERY CARDS */}
@@ -1011,7 +1115,7 @@ const ProductDetailPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {availableConsumables.map((item) => {
-                const itemImg = getAllProductImages(item)[0] || ''
+                const itemImages = getAllProductImages(item)
                 const inItemTray = isInTray(item._id || item.slug)
                 return (
                   <div
@@ -1019,22 +1123,12 @@ const ProductDetailPage: React.FC = () => {
                     className="rounded-2xl bg-white border border-sudabelt-border p-4 flex flex-col justify-between hover:border-sudabelt-green/60 hover:shadow-card hover:-translate-y-1 transition-all duration-300 group"
                   >
                     <div>
-                      {/* Big prominent consumable image */}
-                      <div className="rounded-xl bg-[#EAEFF2] h-48 sm:h-52 p-4 flex items-center justify-center overflow-hidden relative">
-                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[9.5px] font-bold tracking-wide bg-sudabelt-blue text-white z-10">
-                          Consumable
-                        </span>
-                        {itemImg ? (
-                          <img
-                            src={itemImg}
-                            alt={item.name}
-                            loading="lazy"
-                            className="max-h-36 sm:max-h-40 w-auto object-contain mx-auto group-hover:scale-108 transition-transform duration-300"
-                          />
-                        ) : (
-                          <div className="text-xs text-sudabelt-muted">Product visual</div>
-                        )}
-                      </div>
+                      {/* Consumable Image Slider (supports multiple images cleanly) */}
+                      <ConsumableImageSlider
+                        images={itemImages}
+                        alt={item.name}
+                        heightClass="h-48 sm:h-52"
+                      />
 
                       {/* Name */}
                       <div className="pt-4 px-1">
@@ -1133,7 +1227,7 @@ const ProductDetailPage: React.FC = () => {
 
           <div className="border-t-2 border-sudabelt-green border-b border-sudabelt-border bg-white">
             <div
-              className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar [&::-webkit-scrollbar]:hidden"
+              className="flex items-center justify-between gap-4 lg:gap-5 overflow-x-auto no-scrollbar [&::-webkit-scrollbar]:hidden"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {PORTFOLIO_CATEGORIES.map((cat) => {
@@ -1144,7 +1238,7 @@ const ProductDetailPage: React.FC = () => {
                   <Link
                     key={cat.slug}
                     to={targetUrl}
-                    className={`py-4 text-xs sm:text-[13px] font-bold whitespace-nowrap border-b-2 transition-colors ${
+                    className={`py-4 text-xs lg:text-[13px] font-bold whitespace-nowrap border-b-2 transition-colors shrink-0 ${
                       isActive
                         ? 'border-sudabelt-green text-sudabelt-green'
                         : 'border-transparent text-sudabelt-body hover:text-sudabelt-navy'
