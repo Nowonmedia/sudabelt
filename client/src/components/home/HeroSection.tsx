@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Play, Pause, Volume2, VolumeX, Maximize2, X } from 'lucide-react'
-import { HeaderTextReveal, SectionReveal } from '../common/Reveal'
+import { HeaderTextReveal, SectionReveal, StaggerGrid, StaggerItem } from '../common/Reveal'
 import TypewriterText from '../common/TypewriterText'
 
 const MILANOTE_HERO_VIDEO_URL =
@@ -191,30 +191,32 @@ const HeroSection: React.FC = () => {
 
           {/* Right Column: 2x2 Glassmorphic Stat Cards Grid (5 cols) */}
           <div className="lg:col-span-5">
-            <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
-              {HERO_STATS.map((stat) => {
+            <StaggerGrid className="grid grid-cols-2 gap-3.5 sm:gap-4" staggerDelay={0.1}>
+              {HERO_STATS.map((stat, idx) => {
                 const isLongMetric = stat.metric.length > 6
                 return (
-                  <div
-                    key={stat.metric}
-                    className="p-4 sm:p-6 rounded-2xl bg-sudabelt-navy/45 backdrop-blur-md border border-white/30 flex flex-col justify-between min-h-33 sm:min-h-37 overflow-hidden min-w-0"
-                  >
+                  <StaggerItem key={stat.metric}>
                     <div
-                      className={`font-extrabold tracking-[-0.02em] text-white wrap-break-words ${
-                        isLongMetric
-                          ? 'text-[17px] sm:text-[21px] lg:text-[22px] xl:text-[24px] leading-tight'
-                          : 'text-[28px] sm:text-[34px] lg:text-[38px] leading-none'
-                      }`}
+                      style={{ animationDelay: `${idx * 0.6}s` }}
+                      className="animate-float-glow h-full p-4 sm:p-6 rounded-2xl bg-sudabelt-navy/45 backdrop-blur-md border border-white/30 hover:border-sudabelt-blue/70 flex flex-col justify-between min-h-33 sm:min-h-37 overflow-hidden min-w-0 transition-colors duration-300"
                     >
-                      {stat.metric}
+                      <div
+                        className={`font-extrabold tracking-[-0.02em] text-white wrap-break-words ${
+                          isLongMetric
+                            ? 'text-[17px] sm:text-[21px] lg:text-[22px] xl:text-[24px] leading-tight'
+                            : 'text-[28px] sm:text-[34px] lg:text-[38px] leading-none'
+                        }`}
+                      >
+                        {stat.metric}
+                      </div>
+                      <p className="text-[12.5px] sm:text-[13.5px] leading-[1.38] text-white/90 mt-4">
+                        {stat.label}
+                      </p>
                     </div>
-                    <p className="text-[12.5px] sm:text-[13.5px] leading-[1.38] text-white/90 mt-4">
-                      {stat.label}
-                    </p>
-                  </div>
+                  </StaggerItem>
                 )
               })}
-            </div>
+            </StaggerGrid>
           </div>
         </div>
       </SectionReveal>

@@ -23,6 +23,8 @@ import { isCloudinaryConfigured, uploadToCloudinary } from '../services/cloudina
 
 const router = Router();
 
+const escapeRegExp = (str: string): string => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 // Protect all /api/v1/admin/* endpoints
 router.use(requireAdminAuth);
 
@@ -223,7 +225,7 @@ router.get('/products', async (req: Request, res: Response, next: NextFunction) 
       filter.isConsumable = isConsumable === 'true';
     }
     if (typeof search === 'string' && search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegExp(search.trim()), 'i');
       filter.$or = [
         { name: regex },
         { modelNumber: regex },
@@ -357,7 +359,7 @@ router.get('/articles', async (req: Request, res: Response, next: NextFunction) 
       filter.published = published === 'true';
     }
     if (typeof search === 'string' && search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegExp(search.trim()), 'i');
       filter.$or = [{ title: regex }, { summary: regex }, { category: regex }];
     }
 
@@ -462,7 +464,7 @@ router.get('/rfqs', async (req: Request, res: Response, next: NextFunction) => {
       filter.urgency = urgency.trim();
     }
     if (typeof search === 'string' && search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegExp(search.trim()), 'i');
       filter.$or = [
         { referenceId: regex },
         { facilityName: regex },
@@ -678,7 +680,7 @@ router.get('/leads', async (req: Request, res: Response, next: NextFunction) => 
       filter.downloadedAssetSlug = assetSlug.trim();
     }
     if (typeof search === 'string' && search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegExp(search.trim()), 'i');
       filter.$or = [{ name: regex }, { workEmail: regex }, { facilityName: regex }];
     }
 

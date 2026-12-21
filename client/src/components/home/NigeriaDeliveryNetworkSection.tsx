@@ -198,7 +198,6 @@ interface LiveDeliveryRow extends DeliveryEventTemplate {
 const NigeriaDeliveryNetworkSection: React.FC = () => {
   const tickRef = useRef(0)
   const [tick, setTick] = useState(0)
-  const [totalDeliveries, setTotalDeliveries] = useState(2383)
   const [feed, setFeed] = useState<LiveDeliveryRow[]>(() =>
     DELIVERY_TEMPLATES.slice(0, 6).map((item, idx) => ({ ...item, uid: 100 - idx }))
   )
@@ -231,7 +230,6 @@ const NigeriaDeliveryNetworkSection: React.FC = () => {
       const tpl = DELIVERY_TEMPLATES[(nextTick + 5) % DELIVERY_TEMPLATES.length]
       setTick(nextTick)
       setFeed((curr) => [{ ...tpl, uid: nextTick * 1000 + Date.now() }, ...curr].slice(0, 6))
-      setTotalDeliveries((n) => n + 1)
     }, 2600)
     return () => window.clearInterval(timer)
   }, [])
@@ -388,9 +386,6 @@ const NigeriaDeliveryNetworkSection: React.FC = () => {
                   <span className="w-2.5 h-2.5 rounded-full bg-sudabelt-green animate-pulse" />
                   <span className="text-xs font-extrabold text-sudabelt-navy">Live activity</span>
                 </div>
-                <span className="text-xs font-bold font-mono text-sudabelt-navy">
-                  {totalDeliveries.toLocaleString()} deliveries
-                </span>
               </div>
 
               {/* Capped 6 Live Delivery Rows (Fixed Height, Never Stretches) */}

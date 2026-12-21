@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { motion, AnimatePresence, useMotionValueEvent, useScroll } from 'framer-motion'
-import { Package, Building2, GraduationCap, Wrench, CheckCircle2 } from 'lucide-react'
+import { motion, useMotionValueEvent, useScroll } from 'framer-motion'
+import { Package, Building2, GraduationCap, Wrench } from 'lucide-react'
 import { HeaderTextReveal, SectionReveal } from '../common/Reveal'
 import TypewriterText from '../common/TypewriterText'
 
@@ -102,11 +102,9 @@ const TurnkeyPillarsSection: React.FC = () => {
     }
   })
 
-  const activePillar = TURNKEY_PILLARS[activePillarIdx]
-
   return (
-    <section ref={lingerRef} className="bg-white lg:h-[260vh] relative">
-      <div className="lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:flex lg:flex-col lg:justify-center py-16 lg:py-10 overflow-hidden">
+    <section ref={lingerRef} className="bg-white lg:h-[220vh] relative">
+      <div className="lg:sticky lg:top-16 lg:min-h-[calc(100vh-4rem)] lg:flex lg:flex-col lg:justify-center py-14 lg:py-10">
       <div className="sudabelt-container">
         {/* Section Header Row */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
@@ -129,17 +127,59 @@ const TurnkeyPillarsSection: React.FC = () => {
           </SectionReveal>
         </div>
 
+        {/* Healthus-style Connected Stage Progress Thread (01 -> 04) */}
+        <div className="hidden lg:block relative mt-9 mb-2">
+          <div className="h-[2px] w-full bg-sudabelt-border relative">
+            <motion.div
+              className="h-full bg-sudabelt-green origin-left"
+              animate={{ width: `${((activePillarIdx + 1) / TURNKEY_PILLARS.length) * 100}%` }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            />
+          </div>
+          <div className="grid grid-cols-4 gap-5 -mt-2">
+            {TURNKEY_PILLARS.map((pillar, idx) => {
+              const isReached = idx <= activePillarIdx
+              const isCurrent = idx === activePillarIdx
+              return (
+                <button
+                  key={pillar.number}
+                  type="button"
+                  onClick={() => setActivePillarIdx(idx)}
+                  className="flex items-center gap-2 text-left cursor-pointer group"
+                >
+                  <span
+                    className={`w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ${
+                      isCurrent
+                        ? 'bg-sudabelt-green border-white ring-2 ring-sudabelt-green animate-dot-pop'
+                        : isReached
+                          ? 'bg-sudabelt-green border-white'
+                          : 'bg-white border-sudabelt-border group-hover:border-sudabelt-green'
+                    }`}
+                  />
+                  <span
+                    className={`font-mono text-[11px] font-bold tracking-[0.1em] transition-colors ${
+                      isCurrent ? 'text-sudabelt-green' : 'text-sudabelt-muted'
+                    }`}
+                  >
+                    STAGE {pillar.number}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
         {/* 4 Interactive Pillar Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8 lg:mt-6 items-stretch">
           {TURNKEY_PILLARS.map((pillar, idx) => {
             const IconComponent = pillar.icon
             const isActive = idx === activePillarIdx
             return (
-              <SectionReveal key={pillar.number} direction="up" delay={0.08 * (idx + 1)}>
+              <SectionReveal key={pillar.number} direction="up" delay={0.08 * (idx + 1)} className="h-full">
                 <div
                   onMouseEnter={() => setActivePillarIdx(idx)}
                   onClick={() => setActivePillarIdx(idx)}
-                  className={`group h-full p-7 rounded-card border flex flex-col justify-between min-h-82 transition-all duration-300 cursor-pointer ${
+                  className={`group h-full p-6 sm:p-7 rounded-card border flex flex-col justify-between min-h-76 transition-all duration-300 cursor-pointer ${
                     isActive
                       ? 'border-sudabelt-green bg-white text-sudabelt-navy -translate-y-1.5 shadow-xl ring-2 ring-sudabelt-green/20'
                       : 'border-sudabelt-navy bg-sudabelt-navy text-white hover:-translate-y-1'
@@ -199,44 +239,6 @@ const TurnkeyPillarsSection: React.FC = () => {
               </SectionReveal>
             )
           })}
-        </div>
-
-        {/* Interactive Lifecycle Deliverable Spotlight */}
-        <div className="mt-6 rounded-2xl bg-sudabelt-surface border border-sudabelt-border p-6 sm:p-7">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activePillar.number}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
-            >
-              <div className="lg:col-span-4">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sudabelt-green block">
-                  Stage {activePillar.number} Benchmark
-                </span>
-                <div className="text-2xl sm:text-3xl font-extrabold text-sudabelt-navy mt-1">
-                  {activePillar.metricValue}
-                </div>
-                <div className="text-xs text-sudabelt-muted font-medium mt-0.5">
-                  {activePillar.metricLabel}
-                </div>
-              </div>
-
-              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                {activePillar.deliverables.map((item) => (
-                  <div
-                    key={item}
-                    className="p-3.5 rounded-xl bg-white border border-sudabelt-border flex items-start gap-2.5 text-xs font-semibold text-sudabelt-navy leading-snug"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-sudabelt-green shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          </AnimatePresence>
         </div>
       </div>
       </div>

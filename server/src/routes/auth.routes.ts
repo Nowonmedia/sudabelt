@@ -92,7 +92,7 @@ router.post('/login', loginRateLimiter, async (req: Request, res: Response, next
     res.cookie(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       maxAge: SEVEN_DAYS_MS,
       path: '/',
     });
@@ -113,7 +113,12 @@ router.post('/login', loginRateLimiter, async (req: Request, res: Response, next
  * Clears active httpOnly session cookie.
  */
 router.post('/logout', (_req: Request, res: Response) => {
-  res.clearCookie(ADMIN_COOKIE_NAME, { path: '/' });
+  res.clearCookie(ADMIN_COOKIE_NAME, {
+    path: '/',
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+  });
   res.status(200).json({
     success: true,
     message: 'Logged out successfully.',

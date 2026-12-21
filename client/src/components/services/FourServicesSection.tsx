@@ -129,6 +129,7 @@ const CARD_TRANSITIONS = [
 const FourServicesSection: React.FC = () => {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null)
   const [activeIdx, setActiveIdx] = useState(0)
+  const activeIdxRef = useRef(0)
 
   const { scrollYProgress } = useScroll({
     target: scrollContainerRef,
@@ -136,22 +137,43 @@ const FourServicesSection: React.FC = () => {
   })
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    const next = Math.min(
+    const rawTarget = Math.min(
       MILANOTE_SERVICES.length - 1,
       Math.max(0, Math.floor(latest * MILANOTE_SERVICES.length))
     )
-    if (next !== activeIdx) {
-      setActiveIdx(next)
+    const current = activeIdxRef.current
+    if (rawTarget !== current) {
+      // Step sequentially by 1 so fast scroll never skips 01 -> 03
+      const stepped = rawTarget > current ? current + 1 : current - 1
+      activeIdxRef.current = stepped
+      setActiveIdx(stepped)
     }
   })
+
+  const jumpToService = (idx: number) => {
+    const clamped = Math.min(MILANOTE_SERVICES.length - 1, Math.max(0, idx))
+    activeIdxRef.current = clamped
+    setActiveIdx(clamped)
+    if (scrollContainerRef.current) {
+      const el = scrollContainerRef.current
+      const scrollable = el.offsetHeight - window.innerHeight
+      if (scrollable > 0) {
+        const targetTop =
+          el.getBoundingClientRect().top +
+          window.scrollY +
+          ((clamped + 0.35) / MILANOTE_SERVICES.length) * scrollable
+        window.scrollTo({ top: targetTop, behavior: 'smooth' })
+      }
+    }
+  }
 
   const service = MILANOTE_SERVICES[activeIdx]
   const anim = CARD_TRANSITIONS[activeIdx % CARD_TRANSITIONS.length]
 
   return (
     <section className="bg-sudabelt-surface border-y border-sudabelt-border">
-      {/* Desktop: Sticky Scroll-Driven Single-Card Rolling Stage (400vh) */}
-      <div ref={scrollContainerRef} className="hidden lg:block relative h-[400vh]">
+      {/* Desktop: Sticky Scroll-Driven Single-Card Rolling Stage (520vh for generous per-card scroll) */}
+      <div ref={scrollContainerRef} className="hidden lg:block relative h-[520vh]">
         <div
           className="sticky top-16 h-[calc(100vh-4rem)] flex flex-col justify-center overflow-hidden py-6"
           style={{ perspective: '1400px' }}
@@ -164,7 +186,7 @@ const FourServicesSection: React.FC = () => {
                   <button
                     key={s.number}
                     type="button"
-                    onClick={() => setActiveIdx(idx)}
+                    onClick={() => jumpToService(idx)}
                     className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold font-mono transition-all cursor-pointer border ${
                       idx === activeIdx
                         ? 'bg-sudabelt-navy text-white border-sudabelt-navy shadow-sm scale-105'
@@ -188,7 +210,7 @@ const FourServicesSection: React.FC = () => {
                 initial={anim.initial}
                 animate={anim.animate}
                 exit={anim.exit}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformStyle: 'preserve-3d' }}
                 className={`rounded-card p-8 xl:p-10 border shadow-card ${service.accentBg}`}
               >

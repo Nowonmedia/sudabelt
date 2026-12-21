@@ -6,6 +6,8 @@ import { AppError } from '../middleware/errorHandler';
 
 const router = Router();
 
+const escapeRegExp = (str: string): string => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 // Add short edge/browser caching to read-only public catalog GET endpoints to reduce repeat API latency
 router.use((req: Request, res: Response, next: NextFunction) => {
   if (req.method === 'GET' && !req.path.endsWith('/datasheet') && !req.path.endsWith('/pdf')) {
@@ -31,7 +33,7 @@ router.get('/products', async (req: Request, res: Response, next: NextFunction) 
     }
     const brandParam = typeof brand === 'string' && brand.trim() ? brand.trim() : typeof oem === 'string' && oem.trim() ? oem.trim() : '';
     if (brandParam && brandParam.toLowerCase() !== 'all') {
-      filter.brand = new RegExp(`^${brandParam}$`, 'i');
+      filter.brand = new RegExp(`^${escapeRegExp(brandParam)}$`, 'i');
     }
     if (isConsumable === 'true' || isConsumable === 'false') {
       filter.isConsumable = isConsumable === 'true';
@@ -44,7 +46,7 @@ router.get('/products', async (req: Request, res: Response, next: NextFunction) 
       }
     }
     if (typeof search === 'string' && search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegExp(search.trim()), 'i');
       filter.$or = [
         { name: regex },
         { modelNumber: regex },
@@ -374,7 +376,7 @@ router.get('/articles', async (req: Request, res: Response, next: NextFunction) 
       filter.quarter = quarter;
     }
     if (typeof search === 'string' && search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegExp(search.trim()), 'i');
       filter.$or = [{ title: regex }, { summary: regex }, { content: regex }, { category: regex }];
     }
 
@@ -492,7 +494,7 @@ router.get('/projects', async (req: Request, res: Response, next: NextFunction) 
     };
 
     if (typeof category === 'string' && category.trim() && category !== 'All projects') {
-      filter.category = new RegExp(category.trim(), 'i');
+      filter.category = new RegExp(escapeRegExp(category.trim()), 'i');
     }
     if (typeof year === 'string' && !Number.isNaN(Number(year))) {
       filter.completionYear = Number(year);
@@ -501,7 +503,7 @@ router.get('/projects', async (req: Request, res: Response, next: NextFunction) 
       filter.isFeatured = true;
     }
     if (typeof search === 'string' && search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegExp(search.trim()), 'i');
       filter.$or = [
         { title: regex },
         { facilityName: regex },
